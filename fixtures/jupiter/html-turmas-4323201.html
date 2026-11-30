@@ -1,0 +1,2804 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+
+
+
+
+<html>
+<head>
+<title>Jupiterweb</title>
+<meta http-equiv=Content-Type content="text/html; charset=iso-8859-1">
+<meta HTTP-EQUIV="CACHE-CONTROL" CONTENT="NO-CACHE">
+<meta HTTP-EQUIV="Expires" CONTENT="-1">
+<link href="https://uspdigital.usp.br/comumwebdev/imagens/favicon.ico" rel="shortcut icon"
+	type="image/x-icon" />
+<link href="https://uspdigital.usp.br/comumwebdev/imagens/favicon.ico" rel="icon"
+	type="image/x-icon" />
+<link href="https://uspdigital.usp.br/comumwebdev/libs/usp/main/1.0/menuweb.css"
+	type=text/css rel=stylesheet>
+</head>
+<style>
+#layout_principal {
+	width: 100%;
+}
+
+#layout_cabecalho {
+
+}
+
+#layout_menu {
+	width: 170px;
+	float: left;
+	padding-top: 10px;
+}
+
+#layout_conteudo {
+	padding-left: 181px;
+	padding-top: 10px;
+}
+</style>
+<!--[if IE]>
+	<style>
+		#layout_conteudo {
+			padding-left: 10px;
+			padding-right: 2px;
+			padding-top: 10px;
+			padding-bottom: 20px;
+			overflow:auto;
+		}
+	</style>
+	<![endif]-->
+<body>
+
+	<div id="layout_principal">
+		<div id="layout_cabecalho">
+			<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+
+<style>
+	a.cabecalho_sair:active  {font-family:verdana; font-weight:bold; color:#FFFFFF; text-decoration:none;}
+	a.cabecalho_sair:link    {font-family:verdana; font-weight:bold; color:#FFFFFF; text-decoration:none;}
+	a.cabecalho_sair:visited {font-family:verdana; font-weight:bold; color:#FFFFFF; text-decoration:none;}
+	a.cabecalho_sair:hover   {font-family:verdana; font-weight:bold; color:#FFFFFF; text-decoration:underline;}
+
+	td.font_cabecalho1 {
+		font:bold 26px Tahoma;
+		color: #FFFFFF;
+	}
+	td.font_cabecalho2 {
+		font:bold 10px Arial;
+		color: #FFFFFF;
+	}
+	td.font_cabecalho3 {
+		font:normal 9px Verdana;
+		color: #FFFFFF;
+	}
+</style>
+
+<table width="100%" height="60" border="0" cellpadding="0" cellspacing="0">
+	<tr>
+		<td width="180" rowspan="3" align="center">
+			<a href="http://www.usp.br" target="_blank"><img src="https://uspdigital.usp.br/comumwebdev/imagens/cabecalho/usp-logo.png" width="122" height="49" alt="" border="0" style="position: relative; top: -3px;" /></a>
+		</td>
+		<td>
+			<a href="http://www.usp.br" target="_blank"><img src="https://uspdigital.usp.br/comumwebdev/imagens/cabecalho/usp-logo-texto.png" alt="" width="260" height="44" border="0" style="position: relative; top: 5px;" /></a>
+		</td>
+	</tr>
+</table>
+<div style="width: 100%; height: 14px; background-image: url('https://uspdigital.usp.br/comumwebdev/imagens/cabecalho/bg-headtop.gif'); margin-bottom: 5px; text-align: right; color: white; padding-top: 12px; padding-right: 3px; font-family: Verdana; font-size: 10px;">
+	
+</div>
+
+		</div>
+
+		<div id="layout_menu">
+			<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+
+
+
+
+<!-- FreeStyle Menu v1.0RC by Angus Turnbull http://www.twinhelix.com -->
+<script type="text/javascript"
+	src="https://uspdigital.usp.br/comumwebdev/libs/javascript/fsmenu/1.0RC/fsmenu.js"></script>
+
+<!-- Demo CSS layouts for the list menu. Pick your favourite one and customise! -->
+<!-- Remove all but one and change "alternate stylesheet" to "stylesheet" to enable -->
+<link rel="stylesheet" type="text/css" id="listmenu-v"
+	href="https://uspdigital.usp.br/comumwebdev/libs/javascript/fsmenu/1.0RC/listmenu_v.css"
+	title="Vertical 'Earth'" />
+
+<!-- Fallback CSS menu file allows list menu operation when JS is disabled. -->
+<!-- This is automatically disabled via its ID when the script kicks in. -->
+<link rel="stylesheet" type="text/css" id="fsmenu-fallback"
+	href="https://uspdigital.usp.br/comumwebdev/libs/javascript/fsmenu/1.0RC/listmenu_fallback.css" />
+
+
+<script type="text/javascript">
+	//<![CDATA[
+
+	var arrow = null;
+	if (document.createElement && document.documentElement) {
+		//arrow = document.createElement('span');
+		//arrow.appendChild(document.createTextNode('>'));
+		// Feel free to replace the above two lines with these for a small arrow image...
+		arrow = document.createElement('img');
+		arrow.src = 'https://uspdigital.usp.br/comumwebdev/imagens/icones/11/arrow_sub1.gif';
+		arrow.style.borderWidth = '0';
+		arrow.className = 'subind';
+	}
+
+	if ("[{codmnu=4525, codgrpweb=191, nomgrpweb=Público, stapai=S, stavrfnivseg=S, elmmnu=Calendário Escolar, nomobtweb=index.jsp, pmeobtweb=null, dscmnu=null, codmnupai=null, staabt=N, urlsie=null, numnivhie=1, linmnu=index.jsp?codmnu=4525}, {codmnu=7920, codgrpweb=191, nomgrpweb=Público, stapai=N, stavrfnivseg=S, elmmnu=2026, nomobtweb=jupArquivosPublicos.jsp, pmeobtweb=tiparq=8&anoprg=2026, dscmnu=null, codmnupai=4525, staabt=N, urlsie=null, numnivhie=2, linmnu=jupArquivosPublicos.jsp?tiparq=8&anoprg=2026&codmnu=7920}, {codmnu=6863, codgrpweb=191, nomgrpweb=Público, stapai=N, stavrfnivseg=S, elmmnu=2027, nomobtweb=jupArquivosPublicos.jsp, pmeobtweb=tiparq=9&anoprg=2027, dscmnu=null, codmnupai=4525, staabt=N, urlsie=null, numnivhie=2, linmnu=jupArquivosPublicos.jsp?tiparq=9&anoprg=2027&codmnu=6863}, {codmnu=8275, codgrpweb=191, nomgrpweb=Público, stapai=N, stavrfnivseg=S, elmmnu=Cursos de ingresso, nomobtweb=jupCarreira.jsp, pmeobtweb=null, dscmnu=null, codmnupai=null, staabt=N, urlsie=null, numnivhie=1, linmnu=jupCarreira.jsp?codmnu=8275}, {codmnu=4526, codgrpweb=191, nomgrpweb=Público, stapai=S, stavrfnivseg=S, elmmnu=Disciplina, nomobtweb=index.jsp, pmeobtweb=null, dscmnu=null, codmnupai=null, staabt=N, urlsie=null, numnivhie=1, linmnu=index.jsp?codmnu=4526}, {codmnu=6755, codgrpweb=191, nomgrpweb=Público, stapai=N, stavrfnivseg=S, elmmnu=Busca por Disciplinas, nomobtweb=jupDisciplinaBusca, pmeobtweb=tipo=D, dscmnu=null, codmnupai=4526, staabt=N, urlsie=null, numnivhie=2, linmnu=jupDisciplinaBusca?tipo=D&codmnu=6755}, {codmnu=6756, codgrpweb=191, nomgrpweb=Público, stapai=N, stavrfnivseg=S, elmmnu=Busca por Turmas, nomobtweb=jupDisciplinaBusca, pmeobtweb=tipo=T, dscmnu=null, codmnupai=4526, staabt=N, urlsie=null, numnivhie=2, linmnu=jupDisciplinaBusca?tipo=T&codmnu=6756}, {codmnu=6757, codgrpweb=191, nomgrpweb=Público, stapai=S, stavrfnivseg=S, elmmnu=Editais, nomobtweb=index.jsp, pmeobtweb=null, dscmnu=null, codmnupai=null, staabt=N, urlsie=null, numnivhie=1, linmnu=index.jsp?codmnu=6757}, {codmnu=6758, codgrpweb=191, nomgrpweb=Público, stapai=S, stavrfnivseg=S, elmmnu=Programa Unificado de Bolsas(PUB), nomobtweb=index.jsp, pmeobtweb=null, dscmnu=null, codmnupai=6757, staabt=N, urlsie=null, numnivhie=2, linmnu=index.jsp?codmnu=6758}, {codmnu=10872, codgrpweb=191, nomgrpweb=Público, stapai=N, stavrfnivseg=S, elmmnu=Edital 2024-2025, nomobtweb=https://uspdigital.usp.br/juno/bnfArquivosPublicos.jsp?tiparq=1&anoprg=2024&codm, pmeobtweb=null, dscmnu=null, codmnupai=6758, staabt=N, urlsie=null, numnivhie=3, linmnu=https://uspdigital.usp.br/juno/bnfArquivosPublicos.jsp?tiparq=1&anoprg=2024&codm?codmnu=10872}, {codmnu=11502, codgrpweb=191, nomgrpweb=Público, stapai=N, stavrfnivseg=S, elmmnu=Edital 2025-2026, nomobtweb=https://uspdigital.usp.br/juno/bnfArquivosPublicos.jsp?tiparq=1&anoprg=2025&codm, pmeobtweb=null, dscmnu=null, codmnupai=6758, staabt=N, urlsie=null, numnivhie=3, linmnu=https://uspdigital.usp.br/juno/bnfArquivosPublicos.jsp?tiparq=1&anoprg=2025&codm?codmnu=11502}, {codmnu=6762, codgrpweb=191, nomgrpweb=Público, stapai=N, stavrfnivseg=S, elmmnu=PEEG, nomobtweb=http://www.prg.usp.br/?page_id=399, pmeobtweb=null, dscmnu=null, codmnupai=6757, staabt=N, urlsie=null, numnivhie=2, linmnu=http://www.prg.usp.br/?page_id=399?codmnu=6762}, {codmnu=10838, codgrpweb=191, nomgrpweb=Público, stapai=N, stavrfnivseg=S, elmmnu=PAP, nomobtweb=https://prg.usp.br/programas-e-bolsas/, pmeobtweb=null, dscmnu=null, codmnupai=6757, staabt=N, urlsie=null, numnivhie=2, linmnu=https://prg.usp.br/programas-e-bolsas/?codmnu=10838}, {codmnu=7951, codgrpweb=191, nomgrpweb=Público, stapai=S, stavrfnivseg=S, elmmnu=FAQ, nomobtweb=index.jsp, pmeobtweb=null, dscmnu=null, codmnupai=null, staabt=N, urlsie=null, numnivhie=1, linmnu=index.jsp?codmnu=7951}, {codmnu=7952, codgrpweb=191, nomgrpweb=Público, stapai=S, stavrfnivseg=S, elmmnu=Matrícula Interativa, nomobtweb=FAQ.jsp, pmeobtweb=null, dscmnu=null, codmnupai=7951, staabt=N, urlsie=null, numnivhie=2, linmnu=FAQ.jsp?codmnu=7952}, {codmnu=9326, codgrpweb=191, nomgrpweb=Público, stapai=N, stavrfnivseg=S, elmmnu=FAQ, nomobtweb=FAQ.jsp, pmeobtweb=null, dscmnu=null, codmnupai=7952, staabt=N, urlsie=null, numnivhie=3, linmnu=FAQ.jsp?codmnu=9326}, {codmnu=9327, codgrpweb=191, nomgrpweb=Público, stapai=N, stavrfnivseg=S, elmmnu=Informações gerais, nomobtweb=grdMatriculainterativaInformacoes.jsp, pmeobtweb=null, dscmnu=null, codmnupai=7952, staabt=N, urlsie=null, numnivhie=3, linmnu=grdMatriculainterativaInformacoes.jsp?codmnu=9327}, {codmnu=8946, codgrpweb=191, nomgrpweb=Público, stapai=N, stavrfnivseg=S, elmmnu=TUTORIAL - NOVA MATRÍCULA, nomobtweb=graduacaoAjudaNovaMatricula, pmeobtweb=null, dscmnu=Liberar próximo da matricula, codmnupai=7952, staabt=N, urlsie=null, numnivhie=3, linmnu=graduacaoAjudaNovaMatricula?codmnu=8946}, {codmnu=6749, codgrpweb=191, nomgrpweb=Público, stapai=N, stavrfnivseg=S, elmmnu=Jupiterweb em Vídeos, nomobtweb=http://www.prg.usp.br/, pmeobtweb=p=20746, dscmnu=null, codmnupai=7951, staabt=N, urlsie=null, numnivhie=2, linmnu=http://www.prg.usp.br/?p=20746&codmnu=6749}, {codmnu=8063, codgrpweb=191, nomgrpweb=Público, stapai=N, stavrfnivseg=S, elmmnu=Informações gerais sobre a Graduação, nomobtweb=http://www.prg.usp.br/, pmeobtweb=p=20741, dscmnu=null, codmnupai=7951, staabt=N, urlsie=null, numnivhie=2, linmnu=http://www.prg.usp.br/?p=20741&codmnu=8063}]" != null && "[{codmnu=4525, codgrpweb=191, nomgrpweb=Público, stapai=S, stavrfnivseg=S, elmmnu=Calendário Escolar, nomobtweb=index.jsp, pmeobtweb=null, dscmnu=null, codmnupai=null, staabt=N, urlsie=null, numnivhie=1, linmnu=index.jsp?codmnu=4525}, {codmnu=7920, codgrpweb=191, nomgrpweb=Público, stapai=N, stavrfnivseg=S, elmmnu=2026, nomobtweb=jupArquivosPublicos.jsp, pmeobtweb=tiparq=8&anoprg=2026, dscmnu=null, codmnupai=4525, staabt=N, urlsie=null, numnivhie=2, linmnu=jupArquivosPublicos.jsp?tiparq=8&anoprg=2026&codmnu=7920}, {codmnu=6863, codgrpweb=191, nomgrpweb=Público, stapai=N, stavrfnivseg=S, elmmnu=2027, nomobtweb=jupArquivosPublicos.jsp, pmeobtweb=tiparq=9&anoprg=2027, dscmnu=null, codmnupai=4525, staabt=N, urlsie=null, numnivhie=2, linmnu=jupArquivosPublicos.jsp?tiparq=9&anoprg=2027&codmnu=6863}, {codmnu=8275, codgrpweb=191, nomgrpweb=Público, stapai=N, stavrfnivseg=S, elmmnu=Cursos de ingresso, nomobtweb=jupCarreira.jsp, pmeobtweb=null, dscmnu=null, codmnupai=null, staabt=N, urlsie=null, numnivhie=1, linmnu=jupCarreira.jsp?codmnu=8275}, {codmnu=4526, codgrpweb=191, nomgrpweb=Público, stapai=S, stavrfnivseg=S, elmmnu=Disciplina, nomobtweb=index.jsp, pmeobtweb=null, dscmnu=null, codmnupai=null, staabt=N, urlsie=null, numnivhie=1, linmnu=index.jsp?codmnu=4526}, {codmnu=6755, codgrpweb=191, nomgrpweb=Público, stapai=N, stavrfnivseg=S, elmmnu=Busca por Disciplinas, nomobtweb=jupDisciplinaBusca, pmeobtweb=tipo=D, dscmnu=null, codmnupai=4526, staabt=N, urlsie=null, numnivhie=2, linmnu=jupDisciplinaBusca?tipo=D&codmnu=6755}, {codmnu=6756, codgrpweb=191, nomgrpweb=Público, stapai=N, stavrfnivseg=S, elmmnu=Busca por Turmas, nomobtweb=jupDisciplinaBusca, pmeobtweb=tipo=T, dscmnu=null, codmnupai=4526, staabt=N, urlsie=null, numnivhie=2, linmnu=jupDisciplinaBusca?tipo=T&codmnu=6756}, {codmnu=6757, codgrpweb=191, nomgrpweb=Público, stapai=S, stavrfnivseg=S, elmmnu=Editais, nomobtweb=index.jsp, pmeobtweb=null, dscmnu=null, codmnupai=null, staabt=N, urlsie=null, numnivhie=1, linmnu=index.jsp?codmnu=6757}, {codmnu=6758, codgrpweb=191, nomgrpweb=Público, stapai=S, stavrfnivseg=S, elmmnu=Programa Unificado de Bolsas(PUB), nomobtweb=index.jsp, pmeobtweb=null, dscmnu=null, codmnupai=6757, staabt=N, urlsie=null, numnivhie=2, linmnu=index.jsp?codmnu=6758}, {codmnu=10872, codgrpweb=191, nomgrpweb=Público, stapai=N, stavrfnivseg=S, elmmnu=Edital 2024-2025, nomobtweb=https://uspdigital.usp.br/juno/bnfArquivosPublicos.jsp?tiparq=1&anoprg=2024&codm, pmeobtweb=null, dscmnu=null, codmnupai=6758, staabt=N, urlsie=null, numnivhie=3, linmnu=https://uspdigital.usp.br/juno/bnfArquivosPublicos.jsp?tiparq=1&anoprg=2024&codm?codmnu=10872}, {codmnu=11502, codgrpweb=191, nomgrpweb=Público, stapai=N, stavrfnivseg=S, elmmnu=Edital 2025-2026, nomobtweb=https://uspdigital.usp.br/juno/bnfArquivosPublicos.jsp?tiparq=1&anoprg=2025&codm, pmeobtweb=null, dscmnu=null, codmnupai=6758, staabt=N, urlsie=null, numnivhie=3, linmnu=https://uspdigital.usp.br/juno/bnfArquivosPublicos.jsp?tiparq=1&anoprg=2025&codm?codmnu=11502}, {codmnu=6762, codgrpweb=191, nomgrpweb=Público, stapai=N, stavrfnivseg=S, elmmnu=PEEG, nomobtweb=http://www.prg.usp.br/?page_id=399, pmeobtweb=null, dscmnu=null, codmnupai=6757, staabt=N, urlsie=null, numnivhie=2, linmnu=http://www.prg.usp.br/?page_id=399?codmnu=6762}, {codmnu=10838, codgrpweb=191, nomgrpweb=Público, stapai=N, stavrfnivseg=S, elmmnu=PAP, nomobtweb=https://prg.usp.br/programas-e-bolsas/, pmeobtweb=null, dscmnu=null, codmnupai=6757, staabt=N, urlsie=null, numnivhie=2, linmnu=https://prg.usp.br/programas-e-bolsas/?codmnu=10838}, {codmnu=7951, codgrpweb=191, nomgrpweb=Público, stapai=S, stavrfnivseg=S, elmmnu=FAQ, nomobtweb=index.jsp, pmeobtweb=null, dscmnu=null, codmnupai=null, staabt=N, urlsie=null, numnivhie=1, linmnu=index.jsp?codmnu=7951}, {codmnu=7952, codgrpweb=191, nomgrpweb=Público, stapai=S, stavrfnivseg=S, elmmnu=Matrícula Interativa, nomobtweb=FAQ.jsp, pmeobtweb=null, dscmnu=null, codmnupai=7951, staabt=N, urlsie=null, numnivhie=2, linmnu=FAQ.jsp?codmnu=7952}, {codmnu=9326, codgrpweb=191, nomgrpweb=Público, stapai=N, stavrfnivseg=S, elmmnu=FAQ, nomobtweb=FAQ.jsp, pmeobtweb=null, dscmnu=null, codmnupai=7952, staabt=N, urlsie=null, numnivhie=3, linmnu=FAQ.jsp?codmnu=9326}, {codmnu=9327, codgrpweb=191, nomgrpweb=Público, stapai=N, stavrfnivseg=S, elmmnu=Informações gerais, nomobtweb=grdMatriculainterativaInformacoes.jsp, pmeobtweb=null, dscmnu=null, codmnupai=7952, staabt=N, urlsie=null, numnivhie=3, linmnu=grdMatriculainterativaInformacoes.jsp?codmnu=9327}, {codmnu=8946, codgrpweb=191, nomgrpweb=Público, stapai=N, stavrfnivseg=S, elmmnu=TUTORIAL - NOVA MATRÍCULA, nomobtweb=graduacaoAjudaNovaMatricula, pmeobtweb=null, dscmnu=Liberar próximo da matricula, codmnupai=7952, staabt=N, urlsie=null, numnivhie=3, linmnu=graduacaoAjudaNovaMatricula?codmnu=8946}, {codmnu=6749, codgrpweb=191, nomgrpweb=Público, stapai=N, stavrfnivseg=S, elmmnu=Jupiterweb em Vídeos, nomobtweb=http://www.prg.usp.br/, pmeobtweb=p=20746, dscmnu=null, codmnupai=7951, staabt=N, urlsie=null, numnivhie=2, linmnu=http://www.prg.usp.br/?p=20746&codmnu=6749}, {codmnu=8063, codgrpweb=191, nomgrpweb=Público, stapai=N, stavrfnivseg=S, elmmnu=Informações gerais sobre a Graduação, nomobtweb=http://www.prg.usp.br/, pmeobtweb=p=20741, dscmnu=null, codmnupai=7951, staabt=N, urlsie=null, numnivhie=2, linmnu=http://www.prg.usp.br/?p=20741&codmnu=8063}]" != '') {
+		// Here's a menu object to control the above list of menu data:
+		var listMenu = new FSMenu('listMenu', true, 'display', 'block', 'none');
+		listMenu.hideDelay = 800;
+		//listMenu.showDelay = 0;
+		//listMenu.switchDelay = 125;
+		//listMenu.cssLitClass = 'highlighted';
+		//listMenu.showOnClick = 0;
+		listMenu.hideOnClick = true;
+		listMenu.animInSpeed = 0.5;
+		listMenu.animOutSpeed = 0.5;
+		listMenu.animations[listMenu.animations.length] = FSMenu.animFade;
+		listMenu.animations[listMenu.animations.length] = FSMenu.animSwipeDown;
+		addReadyEvent(new Function(
+				'listMenu.activateMenu("listMenuRoot", arrow)'));
+	}
+
+	if ("false" != "false") {
+		var listMenu2 = new FSMenu('listMenu2', true, 'display', 'block',
+				'none');
+		listMenu2.hideDelay = 800;
+		listMenu2.hideOnClick = true;
+		listMenu2.animInSpeed = 0.5;
+		listMenu2.animOutSpeed = 0.5;
+		listMenu2.animations[listMenu2.animations.length] = FSMenu.animFade;
+		listMenu2.animations[listMenu2.animations.length] = FSMenu.animSwipeDown;
+		addReadyEvent(new Function(
+				'listMenu2.activateMenu("listMenuRoot2", arrow)'));
+	} else {
+		var listMenu3 = new FSMenu('listMenu3', true, 'display', 'block',
+				'none');
+		listMenu3.hideDelay = 800;
+		listMenu3.hideOnClick = true;
+		listMenu3.animInSpeed = 0.5;
+		listMenu3.animOutSpeed = 0.5;
+		listMenu3.animations[listMenu3.animations.length] = FSMenu.animFade;
+		listMenu3.animations[listMenu3.animations.length] = FSMenu.animSwipeDown;
+		addReadyEvent(new Function(
+				'listMenu3.activateMenu("listMenuRoot3", arrow)'));
+	}
+	//]]>
+</script>
+
+<!-- PUBLICO -->
+
+	
+	<ul class="menulist" id="listMenuRoot">
+		
+			
+				<li class="menuHeader">Público</li>
+			
+			
+
+
+	<li><a href='#' title=''><span>Calendário Escolar</span></a>
+		<ul>
+
+
+
+
+			
+			
+
+	<li><a href='jupArquivosPublicos.jsp?tiparq=8&amp;anoprg=2026&amp;codmnu=7920'
+		title=''>2026</a></li>
+
+
+
+
+
+			
+			
+
+	<li><a href='jupArquivosPublicos.jsp?tiparq=9&amp;anoprg=2027&amp;codmnu=6863'
+		title=''>2027</a></li>
+
+
+
+
+
+			
+			
+				
+	</ul>
+	</li>
+	
+
+
+	<li><a href='jupCarreira.jsp?codmnu=8275'
+		title=''>Cursos de ingresso</a></li>
+
+
+
+
+
+			
+			
+
+
+	<li><a href='#' title=''><span>Disciplina</span></a>
+		<ul>
+
+
+
+
+			
+			
+
+	<li><a href='jupDisciplinaBusca?tipo=D&amp;codmnu=6755'
+		title=''>Busca por Disciplinas</a></li>
+
+
+
+
+
+			
+			
+
+	<li><a href='jupDisciplinaBusca?tipo=T&amp;codmnu=6756'
+		title=''>Busca por Turmas</a></li>
+
+
+
+
+
+			
+			
+				
+	</ul>
+	</li>
+	
+
+
+
+	<li><a href='#' title=''><span>Editais</span></a>
+		<ul>
+
+
+
+
+			
+			
+
+
+	<li><a href='#' title=''><span>Programa Unificado de Bolsas(PUB)</span></a>
+		<ul>
+
+
+
+
+			
+			
+
+	<li><a href='https://uspdigital.usp.br/juno/bnfArquivosPublicos.jsp?tiparq=1&amp;anoprg=2024&amp;codm?codmnu=10872'
+		title=''>Edital 2024-2025</a></li>
+
+
+
+
+
+			
+			
+
+	<li><a href='https://uspdigital.usp.br/juno/bnfArquivosPublicos.jsp?tiparq=1&amp;anoprg=2025&amp;codm?codmnu=11502'
+		title=''>Edital 2025-2026</a></li>
+
+
+
+
+
+			
+			
+				
+	</ul>
+	</li>
+	
+
+
+	<li><a href='http://www.prg.usp.br/?page_id=399?codmnu=6762'
+		title=''>PEEG</a></li>
+
+
+
+
+
+			
+			
+
+	<li><a href='https://prg.usp.br/programas-e-bolsas/?codmnu=10838'
+		title=''>PAP</a></li>
+
+
+
+
+
+			
+			
+				
+	</ul>
+	</li>
+	
+
+
+
+	<li><a href='#' title=''><span>FAQ</span></a>
+		<ul>
+
+
+
+
+			
+			
+
+
+	<li><a href='#' title=''><span>Matrícula Interativa</span></a>
+		<ul>
+
+
+
+
+			
+			
+
+	<li><a href='FAQ.jsp?codmnu=9326'
+		title=''>FAQ</a></li>
+
+
+
+
+
+			
+			
+
+	<li><a href='grdMatriculainterativaInformacoes.jsp?codmnu=9327'
+		title=''>Informações gerais</a></li>
+
+
+
+
+
+			
+			
+
+	<li><a href='graduacaoAjudaNovaMatricula?codmnu=8946'
+		title='Liberar próximo da matricula'>TUTORIAL - NOVA MATRÍCULA</a></li>
+
+
+
+
+
+			
+			
+				
+	</ul>
+	</li>
+	
+
+
+	<li><a href='http://www.prg.usp.br/?p=20746&amp;codmnu=6749'
+		title=''>Jupiterweb em Vídeos</a></li>
+
+
+
+
+
+			
+			
+
+	<li><a href='http://www.prg.usp.br/?p=20741&amp;codmnu=8063'
+		title=''>Informações gerais sobre a Graduação</a></li>
+
+
+
+	
+		</ul>
+		</li>
+	
+		</ul>
+		</li>
+	
+
+
+
+</ul>
+<div style="font-size: 7px">&nbsp;</div>
+
+
+<!-- NAO AUTENTICADO -->
+
+	<ul class="menulist" id="listMenuRoot3">
+		<li class="menuHeader">Acesso Restrito</li>
+		<li><a href='webLogin.jsp'>Entrar</a></li>
+		<li><a href='esqueciSenha'>Esqueci a Senha</a></li>
+		<li><a href='primeiroAcesso'>Primeiro Acesso</a></li>
+	</ul>
+	<div style="font-size: 7px">&nbsp;</div>
+
+
+<!-- AUTENTICADO -->
+
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+		</div>
+
+		<div id="layout_conteudo">
+			
+
+			
+
+			
+			
+				
+			
+
+			
+				
+
+<html>
+<head>
+<title>Turmas</title>
+</head>
+<body>
+<!-- cabecalho
+ -->
+
+<head>
+<title></title>
+<meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1">
+
+
+
+
+
+<link type="text/css" rel="stylesheet" href="https://uspdigital.usp.br/comumwebdev/libs/usp/util/1.0/util.css"/>
+<link type="text/css" rel="stylesheet" href="https://uspdigital.usp.br/comumwebdev/libs/jqueryui/1.8.24/temas/ui-lightness/jquery-ui.css"/>
+<link type="text/css" rel="stylesheet" href="https://uspdigital.usp.br/comumwebdev/libs/jquery/plugins/validationEngine/2.6.2/jquery.validationEngine.css"/>
+<link type="text/css" rel="stylesheet" href="https://uspdigital.usp.br/comumwebdev/libs/jquery/plugins/jqGrid/4.4.3/ui.jqgrid.css"/>
+<link type="text/css" rel="stylesheet" href="https://uspdigital.usp.br/comumwebdev/libs/jquery/plugins/fancybox/1.3.4/jquery.fancybox.css"/>
+<link type="text/css" rel="stylesheet" href="https://uspdigital.usp.br/comumwebdev/libs/jquery/plugins/maxlength/2.0.1/jquery.maxlength.css"/>
+<link type="text/css" rel="stylesheet" href="/jupiterweb/css/jupiterweb.css" >
+<link type="text/css" rel="stylesheet" href="/jupiterweb/css/comum.css" >
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+
+<!-- HTML 5 Tags para IE8 -->
+<!--[if lt IE 9]>
+	   <script>
+	      document.createElement('header');
+	      document.createElement('nav');
+	      document.createElement('section');
+	      document.createElement('article');
+	      document.createElement('aside');
+	      document.createElement('footer');
+	   </script>
+	<![endif]-->
+	
+<script type='text/javascript'
+	src='https://uspdigital.usp.br/comumwebdev/libs/jquery/1.7.2/jquery.min.js'></script>
+<script type='text/javascript'
+	src='https://uspdigital.usp.br/comumwebdev/libs/jqueryui/1.8.24/jquery-ui.min.js'></script>
+<script type="text/javascript"
+	src="https://uspdigital.usp.br/comumwebdev/libs/jqueryui/1.8.24/jquery.ui.datepicker-pt-BR.min.js"></script>
+<script type='text/javascript'
+	src='https://uspdigital.usp.br/comumwebdev/libs/jquery/plugins/blockUI/2.36/jquery.blockUI.js'></script>
+<script type='text/javascript'
+	src='https://uspdigital.usp.br/comumwebdev/libs/jquery/plugins/fancybox/1.3.4/jquery.fancybox.js'></script>
+<script type="text/javascript"
+	src="https://uspdigital.usp.br/comumwebdev/libs/jquery/plugins/fancybox/1.3.4/jquery.mousewheel.min.js"></script>
+<script type='text/javascript'
+	src='https://uspdigital.usp.br/comumwebdev/libs/jquery/plugins/validationEngine/2.6.2/jquery.validationEngine.js'></script>
+<script type='text/javascript'
+	src='https://uspdigital.usp.br/comumwebdev/libs/jquery/plugins/validationEngine/2.6.2/jquery.validationEngine-pt.js'></script>
+<script type='text/javascript'
+	src='https://uspdigital.usp.br/comumwebdev/libs/jquery/plugins/jqGrid/4.4.3/jquery.jqGrid.min.js'></script>
+<script type='text/javascript'
+	src='https://uspdigital.usp.br/comumwebdev/libs/jquery/plugins/jqGrid/4.4.3/grid.locale-pt-br.js'></script>
+<script type='text/javascript'
+	src='https://uspdigital.usp.br/comumwebdev/libs/jquery/plugins/simplemodal/1.4.4/jquery.simplemodal.js'></script>
+<script type='text/javascript'
+	src='https://uspdigital.usp.br/comumwebdev/libs/jquery/plugins/exists/0.1/jquery.exists.js'></script>
+<script type='text/javascript'
+	src='https://uspdigital.usp.br/comumwebdev/libs/jquery/plugins/maskedInput/1.2.2/jquery.maskedinput.js'></script>
+<script type='text/javascript'
+	src='https://uspdigital.usp.br/comumwebdev/libs/jquery/plugins/maxlength/2.0.1/jquery.plugin.min.js'></script>
+<script type='text/javascript'
+	src='https://uspdigital.usp.br/comumwebdev/libs/jquery/plugins/maxlength/2.0.1/jquery.maxlength.min.js'></script>
+<script type="text/javascript"
+	src="https://uspdigital.usp.br/comumwebdev/libs/javascript/ckeditor/4.4.7/ckeditor.js"></script>
+<script type="text/javascript"
+	src="https://uspdigital.usp.br/comumwebdev/libs/javascript/ckeditor/4.4.7/adapters/jquery.js"></script>
+<script type="text/javascript"
+	src="https://uspdigital.usp.br/comumwebdev/libs/usp/util/1.0/util.js"></script>
+<script type="text/javascript"
+	src="https://uspdigital.usp.br/comumwebdev/libs/messages/1.3.0-0/messages.min.js"></script>
+<script type='text/javascript' src="/jupiterweb/dwr/engine.js"></script>
+<script type='text/javascript' src="/jupiterweb/dwr/util.js"></script>
+<script type='text/javascript' src="/jupiterweb/javascript/usp-exception-dwr.js"></script>
+<script type='text/javascript' src="/jupiterweb/javascript/comum.js"></script>
+<script type='text/javascript' src="/jupiterweb/javascript/jupiterweb.js"></script>
+
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-K1Y204Q919"></script>
+<script src="usp-ga4.js"></script>
+
+<STYLE>
+#simplemodal-container a.modalCloseImg {
+	background:
+		url(images/jquery/jquery.simple.modal/x.png)
+		no-repeat; /* adjust url as required */
+}
+</STYLE>
+
+
+
+<style>
+a.link_cabecalho:active {
+	font-family: verdana;
+	font-size: 10px;
+	color: olive;
+	text-decoration: none
+}
+
+a.link_cabecalho:link {
+	font-family: verdana;
+	font-size: 10px;
+	color: olive;
+	text-decoration: none
+}
+
+a.link_cabecalho:visited {
+	font-family: verdana;
+	font-size: 10px;
+	color: olive;
+	text-decoration: none
+}
+
+a.link_cabecalho:hover {
+	font-family: verdana;
+	font-size: 10px;
+	color: gray;
+	text-decoration: underline
+}
+
+#my_web_cabecalho {
+	font-family: Verdana, Geneva, Arial, Helvetica, sans-serif;
+	font-size: 10px;
+	text-align: left;
+	width: 90%;
+	border-bottom: solid;
+	border-bottom-width: thin;
+	border-bottom-color: #666666;
+	padding-bottom: 4px;
+	margin-bottom: 4px;
+}
+
+#my_web_cabecalho_descricao {
+	font-family: Verdana, Geneva, Arial, Helvetica, sans-serif;
+	font-size: 10px;
+	padding-bottom: 10px;
+}
+</style>
+</head>
+
+
+	
+
+
+<div id="my_web_cabecalho">
+	Disciplinas oferecidas
+</div>
+
+	<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+
+
+
+
+
+
+
+	<br>
+ 
+<table width="100%" cellpadding="0" cellspacing="0">
+	<tr>
+		<td>
+			<!-- operacoes -->
+			
+		</td>
+	</tr>
+	<!-- titulos da pagina -->
+	<tr>
+		<td>
+			
+		</td>
+	</tr>
+	<!-- navegacao -->
+	<tr>
+		<td>
+			
+		</td>
+	</tr>
+	<tr>
+		<td>
+			<form name="form1" method="GET" action="">
+			<table width="100%" border="0">
+				<tr>
+					<td> 
+						<!-- tabela
+					 	--> 
+
+
+
+
+<script language="Javascript">
+function OpenWindowToPrint() {
+	var mylink;
+	
+	if('default' == 'default'){
+		mylink = document.location.href;
+	} else {
+		mylink = 'default';
+	}
+	
+	if(mylink.indexOf("?") > 0){
+		mylink += "&";
+	} else {
+		mylink += "?";
+	}
+	
+	mylink += "print=true";
+	
+	window.open(mylink , "_blank", "toolbar=no,location=no,directories=no,status=no,menubar=yes,titlebar=yes,scrollbars=yes,resizable=yes");
+}
+</script>
+
+<table width="538" border="0" cellpadding="1" cellspacing="1" align="center">
+  
+  <tr> 
+    <td align="right">
+	<a href="javascript:OpenWindowToPrint()" class="mail_footer"><img src="images/print_edit.gif" width="16" height="16" border="0">
+	<font face="Arial, Helvetica, sans-serif" size="1" color="#666666">&nbsp;Preparar para impressão&nbsp;</font>
+	</a>
+	</td>
+  </tr>
+  
+</table>
+
+ 
+
+<table>
+  <tr> 
+    <td> 
+      <div align="left"><img src="https://uspdigital.usp.br/comumwebdev/imagens/logos/BrasaoUSP.gif" style="height: 80px;"></div>
+    </td>
+    <td style="vertical-align: middle;">
+		<h2 style="margin-left: 1em; display: inline-block; white-space: nowrap; font-size: medium" class="txt_verdana_10pt_black">
+			J&uacute;piter - Sistema de Gest&atilde;o Acad&ecirc;mica da Pr&oacute;-Reitoria de Gradua&ccedil;&atilde;o</b></span></font></div>
+		</h2>
+    </td>
+  </tr>
+</table>
+<BR>						
+ 
+              <table cellspacing=0 cellpadding=0 border=0 align="center" width="100%" bgcolor="#FFFFFF">
+                <tr VALIGN="TOP" ALIGN="LEFT"> 
+      <td ALIGN="CENTER"><b><font face="Verdana, Arial, Helvetica, sans-serif" size="2" color="#000000"><span class="txt_arial_10pt_black"> 
+	    Instituto de Física</span></font></b></td>
+    </tr>
+    <tr>
+      <td>&nbsp;</td>
+    </tr>
+    <tr VALIGN="TOP" ALIGN="LEFT"> 
+      <td ALIGN="CENTER"><b><font face="Verdana, Arial, Helvetica, sans-serif" size="2" color="#000000"><span class="txt_arial_10pt_black"> 
+	    Disciplinas Interdepartamentais do IF - para EP</span></font></b></td>
+    </tr>
+    <tr>
+      <td>&nbsp;</td>
+    </tr>
+
+    <tr VALIGN="TOP" ALIGN="LEFT"> 
+      <td ALIGN="CENTER"><font face="Verdana, Arial, Helvetica, sans-serif" size="2" color="#000000"><span class="txt_arial_10pt_black"> 
+        <b>Disciplina: 4323201 - Física Experimental A</b></span></font>
+		</td>
+    </tr>
+</table>
+<BR>
+ 
+
+<table>
+  <tr>
+                  <td><font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#666666"><A HREF="listarCursosRequisitos?coddis=4323201" class="link_gray"><font color="#FF0000">Clique 
+                    para consultar os <b>Requisitos desta Disciplina</b> 4323201</font></A></font></td>
+  </tr>
+</table>
+<br>
+<table>
+  <tr>
+    <td><B><font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#000000"><span class="txt_arial_8pt_black">Lista de Turmas oferecidas</span></font></B></td>
+  </tr>
+</table>
+<table>
+  <tr><td width="568">  
+
+<BR>
+<div style="border: 2px solid #658CCF; padding: 5px; border-radius: 5px;">
+<table BORDER="0" cellpadding="2" cellspacing="2">
+ <tr>
+                  <td align="right" nowrap><b><font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#000000"><span class="txt_arial_8pt_black">Código 
+                    da Turma:</span></font></b></td>
+    <td><font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#666666"><span class="txt_arial_8pt_gray">
+        2027121  </span></font></td>
+</tr>
+<tr>
+   <td align="right" nowrap><b><font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#000000"><span class="txt_arial_8pt_black">In&iacute;cio:</span></font></b></td>
+    <td><font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#666666"><span class="txt_arial_8pt_gray">
+        01/03/2027</span></font></td>
+  </tr>
+  <tr>
+                  <td align="right" nowrap><b><font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#000000"><span class="txt_arial_8pt_black">Fim:</span></font></b></td>
+    <td><font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#666666"><span class="txt_arial_8pt_gray">
+        07/07/2027</span></font></td>
+  </tr>
+  <tr>
+                  <td align="right" nowrap><b><font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#000000"><span class="txt_arial_8pt_black">Tipo 
+                    da Turma:</span></font></b></td>
+    <td><font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#666666"><span class="txt_arial_8pt_gray">
+        Prática             </span></font></td>
+  </tr>
+  
+  
+  <tr>
+                        <td align="right" nowrap><b><font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#000000"><span class="txt_arial_8pt_black">Observaç&otilde;es:</span></font></b></td>
+    <td><font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#666666"><span class="txt_arial_8pt_gray">Turma preferencialmente para 3º Semestre Ideal do Curso Minas/Petróleo - Ciclo Básico.
+Veteranos deverão se inscrever por requerimento durante a retificação de matrícula.//</span></font></td>
+  </tr>
+  
+</table>
+
+
+
+
+
+
+
+
+
+<br>
+<table cellspacing=1 cellpadding=2  border=0>
+    <tr valign="top"  class="txt_verdana_8pt_gray"> 
+		                <td align="left"  ><b><font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#000000"><span class="txt_arial_8pt_black">Hor&aacute;rio</span></font></b></td>
+		                <td align="left"  >&nbsp;</td>
+		                <td align="left" >&nbsp;</td>
+		                <td align="left"  ><b><font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#000000"><span class="txt_arial_8pt_black">Prof(a)</span></font></b>.</td>
+    </tr>
+		 
+		 
+		 
+		 						
+		
+         
+        <tr valign="top"  class="txt_verdana_8pt_gray" > 
+		  
+		  
+                        <td ><font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#666666"><span class="txt_arial_8pt_gray"> seg</span></font></td>
+			 
+   			 
+			 
+			 													
+		  
+		  
+		  
+		  
+		  
+	                    <td > <font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#666666"><span class="txt_arial_8pt_gray"> 08:20</span></font></td>
+			   									  
+		  
+		  
+		  		  
+		  
+		  
+	                    <td w> <font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#666666"><span class="txt_arial_8pt_gray"> 12:00 </span> </font></td>
+			   									  
+		  
+		  
+		  		  
+		  
+		  
+	                    <td > <font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#666666"><span class="txt_arial_8pt_gray"> </span> </font></td>
+		  
+		  
+		  		  
+        </tr>
+		 
+		 
+		 
+		 						
+		
+        		 
+      </table>
+	 
+
+
+
+
+
+
+
+
+
+	  
+	   
+	  
+	  
+	  
+	  
+
+
+
+ 	 <table width="564" border=0 align="center">
+	 <BR>
+	   <tr bgcolor="#658CCF">
+          <td colspan="2">&nbsp;</td>
+          <td width="49" ALIGN=CENTER><font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#FFFFFF"><span class="txt_verdana_8pt_white">Vagas</span></FONT></td>
+          <td width="58" ALIGN=CENTER><font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#FFFFFF"><span class="txt_verdana_8pt_white">Inscritos</span></font></td>
+          <td width="68" ALIGN=CENTER><font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#FFFFFF"><span class="txt_verdana_8pt_white">Pendentes</span></font></td>
+          <td width="82" ALIGN=CENTER><font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#FFFFFF"><span class="txt_verdana_8pt_white">Matriculados</span></font></td>
+       </tr>
+		 	   
+	    <tr>
+		  <td colspan="2" ALIGN=LEFT><font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#000000"><span class="txt_arial_8pt_black">Obrigat&oacute;ria</span></font></td>
+          <td ALIGN=RIGHT><font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#000000"><span class="txt_arial_8pt_black">65</span></font></td>
+          <td ALIGN=RIGHT><font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#000000"><span class="txt_arial_8pt_black">8</span></font></td>
+          <td ALIGN=RIGHT><font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#000000"><span class="txt_arial_8pt_black">0</span></font></td>
+          <td ALIGN=RIGHT><font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#000000"><span class="txt_arial_8pt_black">0</span></font></td>
+        </tr>
+		
+		 
+          <tr>
+           <td width="28" align="right">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
+                        <td width="253" ALIGN=LEFT><font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#666666"><span class="txt_arial_8pt_gray">
+                          EP - Ciclo Básico Minas / Petróleo (EC-DCN)</span></font></td>
+                        <td ALIGN=RIGHT><font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#666666"><span class="txt_arial_8pt_gray">65</span></font></td>
+                        <td ALIGN=RIGHT><font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#666666"><span class="txt_arial_8pt_gray">8</span></font></td>
+           <td ALIGN=RIGHT><font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#666666"><span class="txt_arial_8pt_gray">0</span></font></td>
+           <td ALIGN=RIGHT><font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#666666"><span class="txt_arial_8pt_gray">0</span></font></td>
+          </tr>
+		 
+		
+
+		 
+		 
+		 
+		 
+		 		
+	  </table>
+</div>
+
+<BR>
+<div style="border: 2px solid #658CCF; padding: 5px; border-radius: 5px;">
+<table BORDER="0" cellpadding="2" cellspacing="2">
+ <tr>
+                  <td align="right" nowrap><b><font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#000000"><span class="txt_arial_8pt_black">Código 
+                    da Turma:</span></font></b></td>
+    <td><font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#666666"><span class="txt_arial_8pt_gray">
+        2027122  </span></font></td>
+</tr>
+<tr>
+   <td align="right" nowrap><b><font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#000000"><span class="txt_arial_8pt_black">In&iacute;cio:</span></font></b></td>
+    <td><font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#666666"><span class="txt_arial_8pt_gray">
+        01/03/2027</span></font></td>
+  </tr>
+  <tr>
+                  <td align="right" nowrap><b><font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#000000"><span class="txt_arial_8pt_black">Fim:</span></font></b></td>
+    <td><font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#666666"><span class="txt_arial_8pt_gray">
+        07/07/2027</span></font></td>
+  </tr>
+  <tr>
+                  <td align="right" nowrap><b><font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#000000"><span class="txt_arial_8pt_black">Tipo 
+                    da Turma:</span></font></b></td>
+    <td><font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#666666"><span class="txt_arial_8pt_gray">
+        Prática             </span></font></td>
+  </tr>
+  
+  
+  <tr>
+                        <td align="right" nowrap><b><font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#000000"><span class="txt_arial_8pt_black">Observaç&otilde;es:</span></font></b></td>
+    <td><font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#666666"><span class="txt_arial_8pt_gray">Turma preferencialmente para 3º Semestre Ideal do Curso de Engenharia Química.
+Veteranos deverão se inscrever por requerimento durante a retificação de matrícula.//</span></font></td>
+  </tr>
+  
+</table>
+
+
+
+
+
+
+
+
+
+<br>
+<table cellspacing=1 cellpadding=2  border=0>
+    <tr valign="top"  class="txt_verdana_8pt_gray"> 
+		                <td align="left"  ><b><font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#000000"><span class="txt_arial_8pt_black">Hor&aacute;rio</span></font></b></td>
+		                <td align="left"  >&nbsp;</td>
+		                <td align="left" >&nbsp;</td>
+		                <td align="left"  ><b><font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#000000"><span class="txt_arial_8pt_black">Prof(a)</span></font></b>.</td>
+    </tr>
+		 
+		 
+		 
+		 						
+		
+         
+        <tr valign="top"  class="txt_verdana_8pt_gray" > 
+		  
+		  
+                        <td ><font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#666666"><span class="txt_arial_8pt_gray"> seg</span></font></td>
+			 
+   			 
+			 
+			 													
+		  
+		  
+		  
+		  
+		  
+	                    <td > <font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#666666"><span class="txt_arial_8pt_gray"> 07:30</span></font></td>
+			   									  
+		  
+		  
+		  		  
+		  
+		  
+	                    <td w> <font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#666666"><span class="txt_arial_8pt_gray"> 11:00 </span> </font></td>
+			   									  
+		  
+		  
+		  		  
+		  
+		  
+	                    <td > <font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#666666"><span class="txt_arial_8pt_gray"> </span> </font></td>
+		  
+		  
+		  		  
+        </tr>
+		 
+		 
+		 
+		 						
+		
+        		 
+      </table>
+	 
+
+
+
+
+
+
+
+
+
+	  
+	   
+	  
+	  
+	  
+	  
+
+
+
+ 	 <table width="564" border=0 align="center">
+	 <BR>
+	   <tr bgcolor="#658CCF">
+          <td colspan="2">&nbsp;</td>
+          <td width="49" ALIGN=CENTER><font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#FFFFFF"><span class="txt_verdana_8pt_white">Vagas</span></FONT></td>
+          <td width="58" ALIGN=CENTER><font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#FFFFFF"><span class="txt_verdana_8pt_white">Inscritos</span></font></td>
+          <td width="68" ALIGN=CENTER><font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#FFFFFF"><span class="txt_verdana_8pt_white">Pendentes</span></font></td>
+          <td width="82" ALIGN=CENTER><font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#FFFFFF"><span class="txt_verdana_8pt_white">Matriculados</span></font></td>
+       </tr>
+		 	   
+	    <tr>
+		  <td colspan="2" ALIGN=LEFT><font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#000000"><span class="txt_arial_8pt_black">Obrigat&oacute;ria</span></font></td>
+          <td ALIGN=RIGHT><font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#000000"><span class="txt_arial_8pt_black">61</span></font></td>
+          <td ALIGN=RIGHT><font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#000000"><span class="txt_arial_8pt_black">5</span></font></td>
+          <td ALIGN=RIGHT><font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#000000"><span class="txt_arial_8pt_black">0</span></font></td>
+          <td ALIGN=RIGHT><font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#000000"><span class="txt_arial_8pt_black">0</span></font></td>
+        </tr>
+		
+		 
+          <tr>
+           <td width="28" align="right">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
+                        <td width="253" ALIGN=LEFT><font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#666666"><span class="txt_arial_8pt_gray">
+                          EP - Engenharia Química (EC-DCN)</span></font></td>
+                        <td ALIGN=RIGHT><font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#666666"><span class="txt_arial_8pt_gray">61</span></font></td>
+                        <td ALIGN=RIGHT><font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#666666"><span class="txt_arial_8pt_gray">5</span></font></td>
+           <td ALIGN=RIGHT><font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#666666"><span class="txt_arial_8pt_gray">0</span></font></td>
+           <td ALIGN=RIGHT><font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#666666"><span class="txt_arial_8pt_gray">0</span></font></td>
+          </tr>
+		 
+		
+
+		 
+		 
+		 
+		 
+		 		
+	  </table>
+</div>
+
+<BR>
+<div style="border: 2px solid #658CCF; padding: 5px; border-radius: 5px;">
+<table BORDER="0" cellpadding="2" cellspacing="2">
+ <tr>
+                  <td align="right" nowrap><b><font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#000000"><span class="txt_arial_8pt_black">Código 
+                    da Turma:</span></font></b></td>
+    <td><font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#666666"><span class="txt_arial_8pt_gray">
+        2027123  </span></font></td>
+</tr>
+<tr>
+   <td align="right" nowrap><b><font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#000000"><span class="txt_arial_8pt_black">In&iacute;cio:</span></font></b></td>
+    <td><font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#666666"><span class="txt_arial_8pt_gray">
+        01/03/2027</span></font></td>
+  </tr>
+  <tr>
+                  <td align="right" nowrap><b><font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#000000"><span class="txt_arial_8pt_black">Fim:</span></font></b></td>
+    <td><font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#666666"><span class="txt_arial_8pt_gray">
+        07/07/2027</span></font></td>
+  </tr>
+  <tr>
+                  <td align="right" nowrap><b><font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#000000"><span class="txt_arial_8pt_black">Tipo 
+                    da Turma:</span></font></b></td>
+    <td><font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#666666"><span class="txt_arial_8pt_gray">
+        Prática             </span></font></td>
+  </tr>
+  
+  
+  <tr>
+                        <td align="right" nowrap><b><font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#000000"><span class="txt_arial_8pt_black">Observaç&otilde;es:</span></font></b></td>
+    <td><font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#666666"><span class="txt_arial_8pt_gray">Turma preferencialmente para 3º Semestre Ideal do Curso de Engenharia da Computação.
+Veteranos deverão se inscrever por requerimento durante a retificação de matrícula.//</span></font></td>
+  </tr>
+  
+</table>
+
+
+
+
+
+
+
+
+
+<br>
+<table cellspacing=1 cellpadding=2  border=0>
+    <tr valign="top"  class="txt_verdana_8pt_gray"> 
+		                <td align="left"  ><b><font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#000000"><span class="txt_arial_8pt_black">Hor&aacute;rio</span></font></b></td>
+		                <td align="left"  >&nbsp;</td>
+		                <td align="left" >&nbsp;</td>
+		                <td align="left"  ><b><font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#000000"><span class="txt_arial_8pt_black">Prof(a)</span></font></b>.</td>
+    </tr>
+		 
+		 
+		 
+		 						
+		
+         
+        <tr valign="top"  class="txt_verdana_8pt_gray" > 
+		  
+		  
+                        <td ><font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#666666"><span class="txt_arial_8pt_gray"> seg</span></font></td>
+			 
+   			 
+			 
+			 													
+		  
+		  
+		  
+		  
+		  
+	                    <td > <font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#666666"><span class="txt_arial_8pt_gray"> 13:10</span></font></td>
+			   									  
+		  
+		  
+		  		  
+		  
+		  
+	                    <td w> <font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#666666"><span class="txt_arial_8pt_gray"> 16:40 </span> </font></td>
+			   									  
+		  
+		  
+		  		  
+		  
+		  
+	                    <td > <font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#666666"><span class="txt_arial_8pt_gray"> </span> </font></td>
+		  
+		  
+		  		  
+        </tr>
+		 
+		 
+		 
+		 						
+		
+        		 
+      </table>
+	 
+
+
+
+
+
+
+
+
+
+	  
+	   
+	  
+	  
+	  
+	  
+
+
+
+ 	 <table width="564" border=0 align="center">
+	 <BR>
+	   <tr bgcolor="#658CCF">
+          <td colspan="2">&nbsp;</td>
+          <td width="49" ALIGN=CENTER><font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#FFFFFF"><span class="txt_verdana_8pt_white">Vagas</span></FONT></td>
+          <td width="58" ALIGN=CENTER><font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#FFFFFF"><span class="txt_verdana_8pt_white">Inscritos</span></font></td>
+          <td width="68" ALIGN=CENTER><font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#FFFFFF"><span class="txt_verdana_8pt_white">Pendentes</span></font></td>
+          <td width="82" ALIGN=CENTER><font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#FFFFFF"><span class="txt_verdana_8pt_white">Matriculados</span></font></td>
+       </tr>
+		 	   
+	    <tr>
+		  <td colspan="2" ALIGN=LEFT><font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#000000"><span class="txt_arial_8pt_black">Obrigat&oacute;ria</span></font></td>
+          <td ALIGN=RIGHT><font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#000000"><span class="txt_arial_8pt_black">73</span></font></td>
+          <td ALIGN=RIGHT><font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#000000"><span class="txt_arial_8pt_black">16</span></font></td>
+          <td ALIGN=RIGHT><font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#000000"><span class="txt_arial_8pt_black">0</span></font></td>
+          <td ALIGN=RIGHT><font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#000000"><span class="txt_arial_8pt_black">0</span></font></td>
+        </tr>
+		
+		 
+          <tr>
+           <td width="28" align="right">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
+                        <td width="253" ALIGN=LEFT><font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#666666"><span class="txt_arial_8pt_gray">
+                          EP - Engenharia da Computação (EC-DCN)</span></font></td>
+                        <td ALIGN=RIGHT><font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#666666"><span class="txt_arial_8pt_gray">73</span></font></td>
+                        <td ALIGN=RIGHT><font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#666666"><span class="txt_arial_8pt_gray">16</span></font></td>
+           <td ALIGN=RIGHT><font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#666666"><span class="txt_arial_8pt_gray">0</span></font></td>
+           <td ALIGN=RIGHT><font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#666666"><span class="txt_arial_8pt_gray">0</span></font></td>
+          </tr>
+		 
+		
+
+		 
+		 
+		 
+		 
+		 		
+	  </table>
+</div>
+
+<BR>
+<div style="border: 2px solid #658CCF; padding: 5px; border-radius: 5px;">
+<table BORDER="0" cellpadding="2" cellspacing="2">
+ <tr>
+                  <td align="right" nowrap><b><font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#000000"><span class="txt_arial_8pt_black">Código 
+                    da Turma:</span></font></b></td>
+    <td><font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#666666"><span class="txt_arial_8pt_gray">
+        2027133  </span></font></td>
+</tr>
+<tr>
+   <td align="right" nowrap><b><font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#000000"><span class="txt_arial_8pt_black">In&iacute;cio:</span></font></b></td>
+    <td><font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#666666"><span class="txt_arial_8pt_gray">
+        01/03/2027</span></font></td>
+  </tr>
+  <tr>
+                  <td align="right" nowrap><b><font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#000000"><span class="txt_arial_8pt_black">Fim:</span></font></b></td>
+    <td><font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#666666"><span class="txt_arial_8pt_gray">
+        07/07/2027</span></font></td>
+  </tr>
+  <tr>
+                  <td align="right" nowrap><b><font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#000000"><span class="txt_arial_8pt_black">Tipo 
+                    da Turma:</span></font></b></td>
+    <td><font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#666666"><span class="txt_arial_8pt_gray">
+        Prática             </span></font></td>
+  </tr>
+  
+  
+  <tr>
+                        <td align="right" nowrap><b><font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#000000"><span class="txt_arial_8pt_black">Observaç&otilde;es:</span></font></b></td>
+    <td><font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#666666"><span class="txt_arial_8pt_gray">Turma preferencialmente para 3º Semestre Ideal do Curso de Engenharia Ambiental.
+Veteranos deverão se inscrever por requerimento durante a retificação de matrícula.////</span></font></td>
+  </tr>
+  
+</table>
+
+
+
+
+
+
+
+
+
+<br>
+<table cellspacing=1 cellpadding=2  border=0>
+    <tr valign="top"  class="txt_verdana_8pt_gray"> 
+		                <td align="left"  ><b><font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#000000"><span class="txt_arial_8pt_black">Hor&aacute;rio</span></font></b></td>
+		                <td align="left"  >&nbsp;</td>
+		                <td align="left" >&nbsp;</td>
+		                <td align="left"  ><b><font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#000000"><span class="txt_arial_8pt_black">Prof(a)</span></font></b>.</td>
+    </tr>
+		 
+		 
+		 
+		 						
+		
+         
+        <tr valign="top"  class="txt_verdana_8pt_gray" > 
+		  
+		  
+                        <td ><font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#666666"><span class="txt_arial_8pt_gray"> ter</span></font></td>
+			 
+   			 
+			 
+			 													
+		  
+		  
+		  
+		  
+		  
+	                    <td > <font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#666666"><span class="txt_arial_8pt_gray"> 13:10</span></font></td>
+			   									  
+		  
+		  
+		  		  
+		  
+		  
+	                    <td w> <font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#666666"><span class="txt_arial_8pt_gray"> 16:40 </span> </font></td>
+			   									  
+		  
+		  
+		  		  
+		  
+		  
+	                    <td > <font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#666666"><span class="txt_arial_8pt_gray"> </span> </font></td>
+		  
+		  
+		  		  
+        </tr>
+		 
+		 
+		 
+		 						
+		
+        		 
+      </table>
+	 
+
+
+
+
+
+
+
+
+
+	  
+	   
+	  
+	  
+	  
+	  
+
+
+
+ 	 <table width="564" border=0 align="center">
+	 <BR>
+	   <tr bgcolor="#658CCF">
+          <td colspan="2">&nbsp;</td>
+          <td width="49" ALIGN=CENTER><font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#FFFFFF"><span class="txt_verdana_8pt_white">Vagas</span></FONT></td>
+          <td width="58" ALIGN=CENTER><font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#FFFFFF"><span class="txt_verdana_8pt_white">Inscritos</span></font></td>
+          <td width="68" ALIGN=CENTER><font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#FFFFFF"><span class="txt_verdana_8pt_white">Pendentes</span></font></td>
+          <td width="82" ALIGN=CENTER><font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#FFFFFF"><span class="txt_verdana_8pt_white">Matriculados</span></font></td>
+       </tr>
+		 	   
+	    <tr>
+		  <td colspan="2" ALIGN=LEFT><font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#000000"><span class="txt_arial_8pt_black">Obrigat&oacute;ria</span></font></td>
+          <td ALIGN=RIGHT><font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#000000"><span class="txt_arial_8pt_black">60</span></font></td>
+          <td ALIGN=RIGHT><font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#000000"><span class="txt_arial_8pt_black">11</span></font></td>
+          <td ALIGN=RIGHT><font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#000000"><span class="txt_arial_8pt_black">0</span></font></td>
+          <td ALIGN=RIGHT><font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#000000"><span class="txt_arial_8pt_black">0</span></font></td>
+        </tr>
+		
+		 
+          <tr>
+           <td width="28" align="right">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
+                        <td width="253" ALIGN=LEFT><font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#666666"><span class="txt_arial_8pt_gray">
+                          EP - Engenharia Ambiental (EC-DCN)</span></font></td>
+                        <td ALIGN=RIGHT><font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#666666"><span class="txt_arial_8pt_gray">60</span></font></td>
+                        <td ALIGN=RIGHT><font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#666666"><span class="txt_arial_8pt_gray">11</span></font></td>
+           <td ALIGN=RIGHT><font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#666666"><span class="txt_arial_8pt_gray">0</span></font></td>
+           <td ALIGN=RIGHT><font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#666666"><span class="txt_arial_8pt_gray">0</span></font></td>
+          </tr>
+		 
+		
+
+		 
+		 
+		 
+		 
+		 		
+	  </table>
+</div>
+
+<BR>
+<div style="border: 2px solid #658CCF; padding: 5px; border-radius: 5px;">
+<table BORDER="0" cellpadding="2" cellspacing="2">
+ <tr>
+                  <td align="right" nowrap><b><font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#000000"><span class="txt_arial_8pt_black">Código 
+                    da Turma:</span></font></b></td>
+    <td><font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#666666"><span class="txt_arial_8pt_gray">
+        2027134  </span></font></td>
+</tr>
+<tr>
+   <td align="right" nowrap><b><font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#000000"><span class="txt_arial_8pt_black">In&iacute;cio:</span></font></b></td>
+    <td><font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#666666"><span class="txt_arial_8pt_gray">
+        01/03/2027</span></font></td>
+  </tr>
+  <tr>
+                  <td align="right" nowrap><b><font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#000000"><span class="txt_arial_8pt_black">Fim:</span></font></b></td>
+    <td><font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#666666"><span class="txt_arial_8pt_gray">
+        07/07/2027</span></font></td>
+  </tr>
+  <tr>
+                  <td align="right" nowrap><b><font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#000000"><span class="txt_arial_8pt_black">Tipo 
+                    da Turma:</span></font></b></td>
+    <td><font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#666666"><span class="txt_arial_8pt_gray">
+        Prática             </span></font></td>
+  </tr>
+  
+  
+  <tr>
+                        <td align="right" nowrap><b><font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#000000"><span class="txt_arial_8pt_black">Observaç&otilde;es:</span></font></b></td>
+    <td><font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#666666"><span class="txt_arial_8pt_gray">Turma preferencialmente para 3º Semestre Ideal do Curso de Engenharia da Produção.
+Veteranos deverão se inscrever por requerimento durante a retificação de matrícula.//</span></font></td>
+  </tr>
+  
+</table>
+
+
+
+
+
+
+
+
+
+<br>
+<table cellspacing=1 cellpadding=2  border=0>
+    <tr valign="top"  class="txt_verdana_8pt_gray"> 
+		                <td align="left"  ><b><font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#000000"><span class="txt_arial_8pt_black">Hor&aacute;rio</span></font></b></td>
+		                <td align="left"  >&nbsp;</td>
+		                <td align="left" >&nbsp;</td>
+		                <td align="left"  ><b><font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#000000"><span class="txt_arial_8pt_black">Prof(a)</span></font></b>.</td>
+    </tr>
+		 
+		 
+		 
+		 						
+		
+         
+        <tr valign="top"  class="txt_verdana_8pt_gray" > 
+		  
+		  
+                        <td ><font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#666666"><span class="txt_arial_8pt_gray"> ter</span></font></td>
+			 
+   			 
+			 
+			 													
+		  
+		  
+		  
+		  
+		  
+	                    <td > <font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#666666"><span class="txt_arial_8pt_gray"> 13:10</span></font></td>
+			   									  
+		  
+		  
+		  		  
+		  
+		  
+	                    <td w> <font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#666666"><span class="txt_arial_8pt_gray"> 16:40 </span> </font></td>
+			   									  
+		  
+		  
+		  		  
+		  
+		  
+	                    <td > <font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#666666"><span class="txt_arial_8pt_gray"> </span> </font></td>
+		  
+		  
+		  		  
+        </tr>
+		 
+		 
+		 
+		 						
+		
+        		 
+      </table>
+	 
+
+
+
+
+
+
+
+
+
+	  
+	   
+	  
+	  
+	  
+	  
+
+
+
+ 	 <table width="564" border=0 align="center">
+	 <BR>
+	   <tr bgcolor="#658CCF">
+          <td colspan="2">&nbsp;</td>
+          <td width="49" ALIGN=CENTER><font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#FFFFFF"><span class="txt_verdana_8pt_white">Vagas</span></FONT></td>
+          <td width="58" ALIGN=CENTER><font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#FFFFFF"><span class="txt_verdana_8pt_white">Inscritos</span></font></td>
+          <td width="68" ALIGN=CENTER><font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#FFFFFF"><span class="txt_verdana_8pt_white">Pendentes</span></font></td>
+          <td width="82" ALIGN=CENTER><font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#FFFFFF"><span class="txt_verdana_8pt_white">Matriculados</span></font></td>
+       </tr>
+		 	   
+	    <tr>
+		  <td colspan="2" ALIGN=LEFT><font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#000000"><span class="txt_arial_8pt_black">Obrigat&oacute;ria</span></font></td>
+          <td ALIGN=RIGHT><font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#000000"><span class="txt_arial_8pt_black">76</span></font></td>
+          <td ALIGN=RIGHT><font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#000000"><span class="txt_arial_8pt_black">13</span></font></td>
+          <td ALIGN=RIGHT><font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#000000"><span class="txt_arial_8pt_black">0</span></font></td>
+          <td ALIGN=RIGHT><font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#000000"><span class="txt_arial_8pt_black">0</span></font></td>
+        </tr>
+		
+		 
+          <tr>
+           <td width="28" align="right">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
+                        <td width="253" ALIGN=LEFT><font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#666666"><span class="txt_arial_8pt_gray">
+                          EP - Engenharia de Produção (EC-DCN)</span></font></td>
+                        <td ALIGN=RIGHT><font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#666666"><span class="txt_arial_8pt_gray">76</span></font></td>
+                        <td ALIGN=RIGHT><font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#666666"><span class="txt_arial_8pt_gray">13</span></font></td>
+           <td ALIGN=RIGHT><font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#666666"><span class="txt_arial_8pt_gray">0</span></font></td>
+           <td ALIGN=RIGHT><font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#666666"><span class="txt_arial_8pt_gray">0</span></font></td>
+          </tr>
+		 
+		
+
+		 
+		 
+		 
+		 
+		 		
+	  </table>
+</div>
+
+<BR>
+<div style="border: 2px solid #658CCF; padding: 5px; border-radius: 5px;">
+<table BORDER="0" cellpadding="2" cellspacing="2">
+ <tr>
+                  <td align="right" nowrap><b><font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#000000"><span class="txt_arial_8pt_black">Código 
+                    da Turma:</span></font></b></td>
+    <td><font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#666666"><span class="txt_arial_8pt_gray">
+        2027141  </span></font></td>
+</tr>
+<tr>
+   <td align="right" nowrap><b><font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#000000"><span class="txt_arial_8pt_black">In&iacute;cio:</span></font></b></td>
+    <td><font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#666666"><span class="txt_arial_8pt_gray">
+        01/03/2027</span></font></td>
+  </tr>
+  <tr>
+                  <td align="right" nowrap><b><font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#000000"><span class="txt_arial_8pt_black">Fim:</span></font></b></td>
+    <td><font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#666666"><span class="txt_arial_8pt_gray">
+        07/07/2027</span></font></td>
+  </tr>
+  <tr>
+                  <td align="right" nowrap><b><font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#000000"><span class="txt_arial_8pt_black">Tipo 
+                    da Turma:</span></font></b></td>
+    <td><font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#666666"><span class="txt_arial_8pt_gray">
+        Prática             </span></font></td>
+  </tr>
+  
+  
+  <tr>
+                        <td align="right" nowrap><b><font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#000000"><span class="txt_arial_8pt_black">Observaç&otilde;es:</span></font></b></td>
+    <td><font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#666666"><span class="txt_arial_8pt_gray">Turma preferencialmente para 3º Semestre Ideal do Curso de Engenharia Mecatrônica.
+Veteranos deverão se inscrever por requerimento durante a retificação de matrícula.//</span></font></td>
+  </tr>
+  
+</table>
+
+
+
+
+
+
+
+
+
+<br>
+<table cellspacing=1 cellpadding=2  border=0>
+    <tr valign="top"  class="txt_verdana_8pt_gray"> 
+		                <td align="left"  ><b><font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#000000"><span class="txt_arial_8pt_black">Hor&aacute;rio</span></font></b></td>
+		                <td align="left"  >&nbsp;</td>
+		                <td align="left" >&nbsp;</td>
+		                <td align="left"  ><b><font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#000000"><span class="txt_arial_8pt_black">Prof(a)</span></font></b>.</td>
+    </tr>
+		 
+		 
+		 
+		 						
+		
+         
+        <tr valign="top"  class="txt_verdana_8pt_gray" > 
+		  
+		  
+                        <td ><font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#666666"><span class="txt_arial_8pt_gray"> qua</span></font></td>
+			 
+   			 
+			 
+			 													
+		  
+		  
+		  
+		  
+		  
+	                    <td > <font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#666666"><span class="txt_arial_8pt_gray"> 07:30</span></font></td>
+			   									  
+		  
+		  
+		  		  
+		  
+		  
+	                    <td w> <font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#666666"><span class="txt_arial_8pt_gray"> 11:00 </span> </font></td>
+			   									  
+		  
+		  
+		  		  
+		  
+		  
+	                    <td > <font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#666666"><span class="txt_arial_8pt_gray"> </span> </font></td>
+		  
+		  
+		  		  
+        </tr>
+		 
+		 
+		 
+		 						
+		
+        		 
+      </table>
+	 
+
+
+
+
+
+
+
+
+
+	  
+	   
+	  
+	  
+	  
+	  
+
+
+
+ 	 <table width="564" border=0 align="center">
+	 <BR>
+	   <tr bgcolor="#658CCF">
+          <td colspan="2">&nbsp;</td>
+          <td width="49" ALIGN=CENTER><font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#FFFFFF"><span class="txt_verdana_8pt_white">Vagas</span></FONT></td>
+          <td width="58" ALIGN=CENTER><font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#FFFFFF"><span class="txt_verdana_8pt_white">Inscritos</span></font></td>
+          <td width="68" ALIGN=CENTER><font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#FFFFFF"><span class="txt_verdana_8pt_white">Pendentes</span></font></td>
+          <td width="82" ALIGN=CENTER><font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#FFFFFF"><span class="txt_verdana_8pt_white">Matriculados</span></font></td>
+       </tr>
+		 	   
+	    <tr>
+		  <td colspan="2" ALIGN=LEFT><font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#000000"><span class="txt_arial_8pt_black">Obrigat&oacute;ria</span></font></td>
+          <td ALIGN=RIGHT><font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#000000"><span class="txt_arial_8pt_black">61</span></font></td>
+          <td ALIGN=RIGHT><font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#000000"><span class="txt_arial_8pt_black">12</span></font></td>
+          <td ALIGN=RIGHT><font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#000000"><span class="txt_arial_8pt_black">0</span></font></td>
+          <td ALIGN=RIGHT><font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#000000"><span class="txt_arial_8pt_black">0</span></font></td>
+        </tr>
+		
+
+		 
+		 
+		 
+		 
+		 		
+	  </table>
+</div>
+
+<BR>
+<div style="border: 2px solid #658CCF; padding: 5px; border-radius: 5px;">
+<table BORDER="0" cellpadding="2" cellspacing="2">
+ <tr>
+                  <td align="right" nowrap><b><font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#000000"><span class="txt_arial_8pt_black">Código 
+                    da Turma:</span></font></b></td>
+    <td><font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#666666"><span class="txt_arial_8pt_gray">
+        2027143  </span></font></td>
+</tr>
+<tr>
+   <td align="right" nowrap><b><font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#000000"><span class="txt_arial_8pt_black">In&iacute;cio:</span></font></b></td>
+    <td><font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#666666"><span class="txt_arial_8pt_gray">
+        01/03/2027</span></font></td>
+  </tr>
+  <tr>
+                  <td align="right" nowrap><b><font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#000000"><span class="txt_arial_8pt_black">Fim:</span></font></b></td>
+    <td><font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#666666"><span class="txt_arial_8pt_gray">
+        07/07/2027</span></font></td>
+  </tr>
+  <tr>
+                  <td align="right" nowrap><b><font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#000000"><span class="txt_arial_8pt_black">Tipo 
+                    da Turma:</span></font></b></td>
+    <td><font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#666666"><span class="txt_arial_8pt_gray">
+        Prática             </span></font></td>
+  </tr>
+  
+  
+  <tr>
+                        <td align="right" nowrap><b><font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#000000"><span class="txt_arial_8pt_black">Observaç&otilde;es:</span></font></b></td>
+    <td><font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#666666"><span class="txt_arial_8pt_gray">Turma preferencialmente para 3º Semestre Ideal do Curso de Engenharia Civil B.
+Veteranos deverão se inscrever por requerimento durante a retificação de matrícula.//</span></font></td>
+  </tr>
+  
+</table>
+
+
+
+
+
+
+
+
+
+<br>
+<table cellspacing=1 cellpadding=2  border=0>
+    <tr valign="top"  class="txt_verdana_8pt_gray"> 
+		                <td align="left"  ><b><font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#000000"><span class="txt_arial_8pt_black">Hor&aacute;rio</span></font></b></td>
+		                <td align="left"  >&nbsp;</td>
+		                <td align="left" >&nbsp;</td>
+		                <td align="left"  ><b><font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#000000"><span class="txt_arial_8pt_black">Prof(a)</span></font></b>.</td>
+    </tr>
+		 
+		 
+		 
+		 						
+		
+         
+        <tr valign="top"  class="txt_verdana_8pt_gray" > 
+		  
+		  
+                        <td ><font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#666666"><span class="txt_arial_8pt_gray"> qua</span></font></td>
+			 
+   			 
+			 
+			 													
+		  
+		  
+		  
+		  
+		  
+	                    <td > <font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#666666"><span class="txt_arial_8pt_gray"> 13:10</span></font></td>
+			   									  
+		  
+		  
+		  		  
+		  
+		  
+	                    <td w> <font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#666666"><span class="txt_arial_8pt_gray"> 16:40 </span> </font></td>
+			   									  
+		  
+		  
+		  		  
+		  
+		  
+	                    <td > <font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#666666"><span class="txt_arial_8pt_gray"> </span> </font></td>
+		  
+		  
+		  		  
+        </tr>
+		 
+		 
+		 
+		 						
+		
+        		 
+      </table>
+	 
+
+
+
+
+
+
+
+
+
+	  
+	   
+	  
+	  
+	  
+	  
+
+
+
+ 	 <table width="564" border=0 align="center">
+	 <BR>
+	   <tr bgcolor="#658CCF">
+          <td colspan="2">&nbsp;</td>
+          <td width="49" ALIGN=CENTER><font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#FFFFFF"><span class="txt_verdana_8pt_white">Vagas</span></FONT></td>
+          <td width="58" ALIGN=CENTER><font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#FFFFFF"><span class="txt_verdana_8pt_white">Inscritos</span></font></td>
+          <td width="68" ALIGN=CENTER><font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#FFFFFF"><span class="txt_verdana_8pt_white">Pendentes</span></font></td>
+          <td width="82" ALIGN=CENTER><font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#FFFFFF"><span class="txt_verdana_8pt_white">Matriculados</span></font></td>
+       </tr>
+		 	   
+	    <tr>
+		  <td colspan="2" ALIGN=LEFT><font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#000000"><span class="txt_arial_8pt_black">Obrigat&oacute;ria</span></font></td>
+          <td ALIGN=RIGHT><font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#000000"><span class="txt_arial_8pt_black">68</span></font></td>
+          <td ALIGN=RIGHT><font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#000000"><span class="txt_arial_8pt_black">12</span></font></td>
+          <td ALIGN=RIGHT><font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#000000"><span class="txt_arial_8pt_black">0</span></font></td>
+          <td ALIGN=RIGHT><font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#000000"><span class="txt_arial_8pt_black">0</span></font></td>
+        </tr>
+		
+		 
+          <tr>
+           <td width="28" align="right">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
+                        <td width="253" ALIGN=LEFT><font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#666666"><span class="txt_arial_8pt_gray">
+                          EP - Engenharia Civil (EC-DCN)</span></font></td>
+                        <td ALIGN=RIGHT><font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#666666"><span class="txt_arial_8pt_gray">68</span></font></td>
+                        <td ALIGN=RIGHT><font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#666666"><span class="txt_arial_8pt_gray">12</span></font></td>
+           <td ALIGN=RIGHT><font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#666666"><span class="txt_arial_8pt_gray">0</span></font></td>
+           <td ALIGN=RIGHT><font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#666666"><span class="txt_arial_8pt_gray">0</span></font></td>
+          </tr>
+		 
+		
+
+		 
+		 
+		 
+		 
+		 		
+	  </table>
+</div>
+
+<BR>
+<div style="border: 2px solid #658CCF; padding: 5px; border-radius: 5px;">
+<table BORDER="0" cellpadding="2" cellspacing="2">
+ <tr>
+                  <td align="right" nowrap><b><font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#000000"><span class="txt_arial_8pt_black">Código 
+                    da Turma:</span></font></b></td>
+    <td><font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#666666"><span class="txt_arial_8pt_gray">
+        2027144  </span></font></td>
+</tr>
+<tr>
+   <td align="right" nowrap><b><font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#000000"><span class="txt_arial_8pt_black">In&iacute;cio:</span></font></b></td>
+    <td><font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#666666"><span class="txt_arial_8pt_gray">
+        01/03/2027</span></font></td>
+  </tr>
+  <tr>
+                  <td align="right" nowrap><b><font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#000000"><span class="txt_arial_8pt_black">Fim:</span></font></b></td>
+    <td><font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#666666"><span class="txt_arial_8pt_gray">
+        07/07/2027</span></font></td>
+  </tr>
+  <tr>
+                  <td align="right" nowrap><b><font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#000000"><span class="txt_arial_8pt_black">Tipo 
+                    da Turma:</span></font></b></td>
+    <td><font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#666666"><span class="txt_arial_8pt_gray">
+        Prática             </span></font></td>
+  </tr>
+  
+  
+  <tr>
+                        <td align="right" nowrap><b><font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#000000"><span class="txt_arial_8pt_black">Observaç&otilde;es:</span></font></b></td>
+    <td><font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#666666"><span class="txt_arial_8pt_gray">Turma preferencialmente para 3º Semestre Ideal do Curso de Engenharia Mecânica.
+Veteranos deverão se inscrever por requerimento durante a retificação de matrícula.//</span></font></td>
+  </tr>
+  
+</table>
+
+
+
+
+
+
+
+
+
+<br>
+<table cellspacing=1 cellpadding=2  border=0>
+    <tr valign="top"  class="txt_verdana_8pt_gray"> 
+		                <td align="left"  ><b><font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#000000"><span class="txt_arial_8pt_black">Hor&aacute;rio</span></font></b></td>
+		                <td align="left"  >&nbsp;</td>
+		                <td align="left" >&nbsp;</td>
+		                <td align="left"  ><b><font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#000000"><span class="txt_arial_8pt_black">Prof(a)</span></font></b>.</td>
+    </tr>
+		 
+		 
+		 
+		 						
+		
+         
+        <tr valign="top"  class="txt_verdana_8pt_gray" > 
+		  
+		  
+                        <td ><font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#666666"><span class="txt_arial_8pt_gray"> qua</span></font></td>
+			 
+   			 
+			 
+			 													
+		  
+		  
+		  
+		  
+		  
+	                    <td > <font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#666666"><span class="txt_arial_8pt_gray"> 13:10</span></font></td>
+			   									  
+		  
+		  
+		  		  
+		  
+		  
+	                    <td w> <font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#666666"><span class="txt_arial_8pt_gray"> 16:40 </span> </font></td>
+			   									  
+		  
+		  
+		  		  
+		  
+		  
+	                    <td > <font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#666666"><span class="txt_arial_8pt_gray"> </span> </font></td>
+		  
+		  
+		  		  
+        </tr>
+		 
+		 
+		 
+		 						
+		
+        		 
+      </table>
+	 
+
+
+
+
+
+
+
+
+
+	  
+	   
+	  
+	  
+	  
+	  
+
+
+
+ 	 <table width="564" border=0 align="center">
+	 <BR>
+	   <tr bgcolor="#658CCF">
+          <td colspan="2">&nbsp;</td>
+          <td width="49" ALIGN=CENTER><font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#FFFFFF"><span class="txt_verdana_8pt_white">Vagas</span></FONT></td>
+          <td width="58" ALIGN=CENTER><font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#FFFFFF"><span class="txt_verdana_8pt_white">Inscritos</span></font></td>
+          <td width="68" ALIGN=CENTER><font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#FFFFFF"><span class="txt_verdana_8pt_white">Pendentes</span></font></td>
+          <td width="82" ALIGN=CENTER><font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#FFFFFF"><span class="txt_verdana_8pt_white">Matriculados</span></font></td>
+       </tr>
+		 	   
+	    <tr>
+		  <td colspan="2" ALIGN=LEFT><font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#000000"><span class="txt_arial_8pt_black">Obrigat&oacute;ria</span></font></td>
+          <td ALIGN=RIGHT><font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#000000"><span class="txt_arial_8pt_black">70</span></font></td>
+          <td ALIGN=RIGHT><font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#000000"><span class="txt_arial_8pt_black">3</span></font></td>
+          <td ALIGN=RIGHT><font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#000000"><span class="txt_arial_8pt_black">0</span></font></td>
+          <td ALIGN=RIGHT><font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#000000"><span class="txt_arial_8pt_black">0</span></font></td>
+        </tr>
+		
+		 
+          <tr>
+           <td width="28" align="right">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
+                        <td width="253" ALIGN=LEFT><font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#666666"><span class="txt_arial_8pt_gray">
+                          EP - Engenharia Mecânica (EC-DCN)</span></font></td>
+                        <td ALIGN=RIGHT><font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#666666"><span class="txt_arial_8pt_gray">70</span></font></td>
+                        <td ALIGN=RIGHT><font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#666666"><span class="txt_arial_8pt_gray">3</span></font></td>
+           <td ALIGN=RIGHT><font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#666666"><span class="txt_arial_8pt_gray">0</span></font></td>
+           <td ALIGN=RIGHT><font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#666666"><span class="txt_arial_8pt_gray">0</span></font></td>
+          </tr>
+		 
+		
+
+		 
+		 
+		 
+		 
+		 		
+	  </table>
+</div>
+
+<BR>
+<div style="border: 2px solid #658CCF; padding: 5px; border-radius: 5px;">
+<table BORDER="0" cellpadding="2" cellspacing="2">
+ <tr>
+                  <td align="right" nowrap><b><font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#000000"><span class="txt_arial_8pt_black">Código 
+                    da Turma:</span></font></b></td>
+    <td><font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#666666"><span class="txt_arial_8pt_gray">
+        2027153  </span></font></td>
+</tr>
+<tr>
+   <td align="right" nowrap><b><font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#000000"><span class="txt_arial_8pt_black">In&iacute;cio:</span></font></b></td>
+    <td><font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#666666"><span class="txt_arial_8pt_gray">
+        01/03/2027</span></font></td>
+  </tr>
+  <tr>
+                  <td align="right" nowrap><b><font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#000000"><span class="txt_arial_8pt_black">Fim:</span></font></b></td>
+    <td><font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#666666"><span class="txt_arial_8pt_gray">
+        07/07/2027</span></font></td>
+  </tr>
+  <tr>
+                  <td align="right" nowrap><b><font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#000000"><span class="txt_arial_8pt_black">Tipo 
+                    da Turma:</span></font></b></td>
+    <td><font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#666666"><span class="txt_arial_8pt_gray">
+        Prática             </span></font></td>
+  </tr>
+  
+  
+  <tr>
+                        <td align="right" nowrap><b><font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#000000"><span class="txt_arial_8pt_black">Observaç&otilde;es:</span></font></b></td>
+    <td><font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#666666"><span class="txt_arial_8pt_gray">Turma preferencialmente para 3º Semestre Ideal do Curso de Engenharia Naval.
+Veteranos deverão se inscrever por requerimento durante a retificação de matrícula.//</span></font></td>
+  </tr>
+  
+</table>
+
+
+
+
+
+
+
+
+
+<br>
+<table cellspacing=1 cellpadding=2  border=0>
+    <tr valign="top"  class="txt_verdana_8pt_gray"> 
+		                <td align="left"  ><b><font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#000000"><span class="txt_arial_8pt_black">Hor&aacute;rio</span></font></b></td>
+		                <td align="left"  >&nbsp;</td>
+		                <td align="left" >&nbsp;</td>
+		                <td align="left"  ><b><font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#000000"><span class="txt_arial_8pt_black">Prof(a)</span></font></b>.</td>
+    </tr>
+		 
+		 
+		 
+		 						
+		
+         
+        <tr valign="top"  class="txt_verdana_8pt_gray" > 
+		  
+		  
+                        <td ><font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#666666"><span class="txt_arial_8pt_gray"> qui</span></font></td>
+			 
+   			 
+			 
+			 													
+		  
+		  
+		  
+		  
+		  
+	                    <td > <font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#666666"><span class="txt_arial_8pt_gray"> 13:10</span></font></td>
+			   									  
+		  
+		  
+		  		  
+		  
+		  
+	                    <td w> <font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#666666"><span class="txt_arial_8pt_gray"> 16:40 </span> </font></td>
+			   									  
+		  
+		  
+		  		  
+		  
+		  
+	                    <td > <font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#666666"><span class="txt_arial_8pt_gray"> </span> </font></td>
+		  
+		  
+		  		  
+        </tr>
+		 
+		 
+		 
+		 						
+		
+        		 
+      </table>
+	 
+
+
+
+
+
+
+
+
+
+	  
+	   
+	  
+	  
+	  
+	  
+
+
+
+ 	 <table width="564" border=0 align="center">
+	 <BR>
+	   <tr bgcolor="#658CCF">
+          <td colspan="2">&nbsp;</td>
+          <td width="49" ALIGN=CENTER><font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#FFFFFF"><span class="txt_verdana_8pt_white">Vagas</span></FONT></td>
+          <td width="58" ALIGN=CENTER><font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#FFFFFF"><span class="txt_verdana_8pt_white">Inscritos</span></font></td>
+          <td width="68" ALIGN=CENTER><font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#FFFFFF"><span class="txt_verdana_8pt_white">Pendentes</span></font></td>
+          <td width="82" ALIGN=CENTER><font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#FFFFFF"><span class="txt_verdana_8pt_white">Matriculados</span></font></td>
+       </tr>
+		 	   
+	    <tr>
+		  <td colspan="2" ALIGN=LEFT><font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#000000"><span class="txt_arial_8pt_black">Obrigat&oacute;ria</span></font></td>
+          <td ALIGN=RIGHT><font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#000000"><span class="txt_arial_8pt_black">43</span></font></td>
+          <td ALIGN=RIGHT><font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#000000"><span class="txt_arial_8pt_black">8</span></font></td>
+          <td ALIGN=RIGHT><font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#000000"><span class="txt_arial_8pt_black">0</span></font></td>
+          <td ALIGN=RIGHT><font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#000000"><span class="txt_arial_8pt_black">0</span></font></td>
+        </tr>
+		
+		 
+          <tr>
+           <td width="28" align="right">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
+                        <td width="253" ALIGN=LEFT><font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#666666"><span class="txt_arial_8pt_gray">
+                          EP - Engenharia Naval (EC-DCN)</span></font></td>
+                        <td ALIGN=RIGHT><font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#666666"><span class="txt_arial_8pt_gray">43</span></font></td>
+                        <td ALIGN=RIGHT><font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#666666"><span class="txt_arial_8pt_gray">8</span></font></td>
+           <td ALIGN=RIGHT><font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#666666"><span class="txt_arial_8pt_gray">0</span></font></td>
+           <td ALIGN=RIGHT><font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#666666"><span class="txt_arial_8pt_gray">0</span></font></td>
+          </tr>
+		 
+		
+
+		 
+		 
+		 
+		 
+		 		
+	  </table>
+</div>
+
+<BR>
+<div style="border: 2px solid #658CCF; padding: 5px; border-radius: 5px;">
+<table BORDER="0" cellpadding="2" cellspacing="2">
+ <tr>
+                  <td align="right" nowrap><b><font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#000000"><span class="txt_arial_8pt_black">Código 
+                    da Turma:</span></font></b></td>
+    <td><font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#666666"><span class="txt_arial_8pt_gray">
+        2027154  </span></font></td>
+</tr>
+<tr>
+   <td align="right" nowrap><b><font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#000000"><span class="txt_arial_8pt_black">In&iacute;cio:</span></font></b></td>
+    <td><font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#666666"><span class="txt_arial_8pt_gray">
+        01/03/2027</span></font></td>
+  </tr>
+  <tr>
+                  <td align="right" nowrap><b><font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#000000"><span class="txt_arial_8pt_black">Fim:</span></font></b></td>
+    <td><font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#666666"><span class="txt_arial_8pt_gray">
+        07/07/2027</span></font></td>
+  </tr>
+  <tr>
+                  <td align="right" nowrap><b><font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#000000"><span class="txt_arial_8pt_black">Tipo 
+                    da Turma:</span></font></b></td>
+    <td><font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#666666"><span class="txt_arial_8pt_gray">
+        Prática             </span></font></td>
+  </tr>
+  
+  
+  <tr>
+                        <td align="right" nowrap><b><font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#000000"><span class="txt_arial_8pt_black">Observaç&otilde;es:</span></font></b></td>
+    <td><font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#666666"><span class="txt_arial_8pt_gray">Turma preferencialmente para 3º Semestre Ideal do Curso de Engenharia Civil A.
+Veteranos deverão se inscrever por requerimento durante a retificação de matrícula.//</span></font></td>
+  </tr>
+  
+</table>
+
+
+
+
+
+
+
+
+
+<br>
+<table cellspacing=1 cellpadding=2  border=0>
+    <tr valign="top"  class="txt_verdana_8pt_gray"> 
+		                <td align="left"  ><b><font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#000000"><span class="txt_arial_8pt_black">Hor&aacute;rio</span></font></b></td>
+		                <td align="left"  >&nbsp;</td>
+		                <td align="left" >&nbsp;</td>
+		                <td align="left"  ><b><font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#000000"><span class="txt_arial_8pt_black">Prof(a)</span></font></b>.</td>
+    </tr>
+		 
+		 
+		 
+		 						
+		
+         
+        <tr valign="top"  class="txt_verdana_8pt_gray" > 
+		  
+		  
+                        <td ><font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#666666"><span class="txt_arial_8pt_gray"> qui</span></font></td>
+			 
+   			 
+			 
+			 													
+		  
+		  
+		  
+		  
+		  
+	                    <td > <font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#666666"><span class="txt_arial_8pt_gray"> 13:10</span></font></td>
+			   									  
+		  
+		  
+		  		  
+		  
+		  
+	                    <td w> <font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#666666"><span class="txt_arial_8pt_gray"> 16:40 </span> </font></td>
+			   									  
+		  
+		  
+		  		  
+		  
+		  
+	                    <td > <font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#666666"><span class="txt_arial_8pt_gray"> </span> </font></td>
+		  
+		  
+		  		  
+        </tr>
+		 
+		 
+		 
+		 						
+		
+        		 
+      </table>
+	 
+
+
+
+
+
+
+
+
+
+	  
+	   
+	  
+	  
+	  
+	  
+
+
+
+ 	 <table width="564" border=0 align="center">
+	 <BR>
+	   <tr bgcolor="#658CCF">
+          <td colspan="2">&nbsp;</td>
+          <td width="49" ALIGN=CENTER><font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#FFFFFF"><span class="txt_verdana_8pt_white">Vagas</span></FONT></td>
+          <td width="58" ALIGN=CENTER><font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#FFFFFF"><span class="txt_verdana_8pt_white">Inscritos</span></font></td>
+          <td width="68" ALIGN=CENTER><font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#FFFFFF"><span class="txt_verdana_8pt_white">Pendentes</span></font></td>
+          <td width="82" ALIGN=CENTER><font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#FFFFFF"><span class="txt_verdana_8pt_white">Matriculados</span></font></td>
+       </tr>
+		 	   
+	    <tr>
+		  <td colspan="2" ALIGN=LEFT><font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#000000"><span class="txt_arial_8pt_black">Obrigat&oacute;ria</span></font></td>
+          <td ALIGN=RIGHT><font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#000000"><span class="txt_arial_8pt_black">68</span></font></td>
+          <td ALIGN=RIGHT><font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#000000"><span class="txt_arial_8pt_black">12</span></font></td>
+          <td ALIGN=RIGHT><font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#000000"><span class="txt_arial_8pt_black">0</span></font></td>
+          <td ALIGN=RIGHT><font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#000000"><span class="txt_arial_8pt_black">0</span></font></td>
+        </tr>
+		
+		 
+          <tr>
+           <td width="28" align="right">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
+                        <td width="253" ALIGN=LEFT><font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#666666"><span class="txt_arial_8pt_gray">
+                          EP - Engenharia Civil (EC-DCN)</span></font></td>
+                        <td ALIGN=RIGHT><font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#666666"><span class="txt_arial_8pt_gray">68</span></font></td>
+                        <td ALIGN=RIGHT><font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#666666"><span class="txt_arial_8pt_gray">12</span></font></td>
+           <td ALIGN=RIGHT><font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#666666"><span class="txt_arial_8pt_gray">0</span></font></td>
+           <td ALIGN=RIGHT><font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#666666"><span class="txt_arial_8pt_gray">0</span></font></td>
+          </tr>
+		 
+		
+
+		 
+		 
+		 
+		 
+		 		
+	  </table>
+</div>
+
+<BR>
+<div style="border: 2px solid #658CCF; padding: 5px; border-radius: 5px;">
+<table BORDER="0" cellpadding="2" cellspacing="2">
+ <tr>
+                  <td align="right" nowrap><b><font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#000000"><span class="txt_arial_8pt_black">Código 
+                    da Turma:</span></font></b></td>
+    <td><font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#666666"><span class="txt_arial_8pt_gray">
+        2027161  </span></font></td>
+</tr>
+<tr>
+   <td align="right" nowrap><b><font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#000000"><span class="txt_arial_8pt_black">In&iacute;cio:</span></font></b></td>
+    <td><font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#666666"><span class="txt_arial_8pt_gray">
+        01/03/2027</span></font></td>
+  </tr>
+  <tr>
+                  <td align="right" nowrap><b><font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#000000"><span class="txt_arial_8pt_black">Fim:</span></font></b></td>
+    <td><font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#666666"><span class="txt_arial_8pt_gray">
+        07/07/2027</span></font></td>
+  </tr>
+  <tr>
+                  <td align="right" nowrap><b><font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#000000"><span class="txt_arial_8pt_black">Tipo 
+                    da Turma:</span></font></b></td>
+    <td><font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#666666"><span class="txt_arial_8pt_gray">
+        Prática             </span></font></td>
+  </tr>
+  
+  
+  <tr>
+                        <td align="right" nowrap><b><font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#000000"><span class="txt_arial_8pt_black">Observaç&otilde;es:</span></font></b></td>
+    <td><font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#666666"><span class="txt_arial_8pt_gray">Turma preferencialmente para 3º Semestre Ideal do Curso Materiais/Metalúrgica/Nuclear - Ciclo Básico.
+Veteranos deverão se inscrever por requerimento durante a retificação de matrícula.//</span></font></td>
+  </tr>
+  
+</table>
+
+
+
+
+
+
+
+
+
+<br>
+<table cellspacing=1 cellpadding=2  border=0>
+    <tr valign="top"  class="txt_verdana_8pt_gray"> 
+		                <td align="left"  ><b><font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#000000"><span class="txt_arial_8pt_black">Hor&aacute;rio</span></font></b></td>
+		                <td align="left"  >&nbsp;</td>
+		                <td align="left" >&nbsp;</td>
+		                <td align="left"  ><b><font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#000000"><span class="txt_arial_8pt_black">Prof(a)</span></font></b>.</td>
+    </tr>
+		 
+		 
+		 
+		 						
+		
+         
+        <tr valign="top"  class="txt_verdana_8pt_gray" > 
+		  
+		  
+                        <td ><font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#666666"><span class="txt_arial_8pt_gray"> sex</span></font></td>
+			 
+   			 
+			 
+			 													
+		  
+		  
+		  
+		  
+		  
+	                    <td > <font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#666666"><span class="txt_arial_8pt_gray"> 08:20</span></font></td>
+			   									  
+		  
+		  
+		  		  
+		  
+		  
+	                    <td w> <font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#666666"><span class="txt_arial_8pt_gray"> 12:00 </span> </font></td>
+			   									  
+		  
+		  
+		  		  
+		  
+		  
+	                    <td > <font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#666666"><span class="txt_arial_8pt_gray"> </span> </font></td>
+		  
+		  
+		  		  
+        </tr>
+		 
+		 
+		 
+		 						
+		
+        		 
+      </table>
+	 
+
+
+
+
+
+
+
+
+
+	  
+	   
+	  
+	  
+	  
+	  
+
+
+
+ 	 <table width="564" border=0 align="center">
+	 <BR>
+	   <tr bgcolor="#658CCF">
+          <td colspan="2">&nbsp;</td>
+          <td width="49" ALIGN=CENTER><font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#FFFFFF"><span class="txt_verdana_8pt_white">Vagas</span></FONT></td>
+          <td width="58" ALIGN=CENTER><font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#FFFFFF"><span class="txt_verdana_8pt_white">Inscritos</span></font></td>
+          <td width="68" ALIGN=CENTER><font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#FFFFFF"><span class="txt_verdana_8pt_white">Pendentes</span></font></td>
+          <td width="82" ALIGN=CENTER><font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#FFFFFF"><span class="txt_verdana_8pt_white">Matriculados</span></font></td>
+       </tr>
+		 	   
+	    <tr>
+		  <td colspan="2" ALIGN=LEFT><font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#000000"><span class="txt_arial_8pt_black">Obrigat&oacute;ria</span></font></td>
+          <td ALIGN=RIGHT><font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#000000"><span class="txt_arial_8pt_black">55</span></font></td>
+          <td ALIGN=RIGHT><font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#000000"><span class="txt_arial_8pt_black">4</span></font></td>
+          <td ALIGN=RIGHT><font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#000000"><span class="txt_arial_8pt_black">0</span></font></td>
+          <td ALIGN=RIGHT><font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#000000"><span class="txt_arial_8pt_black">0</span></font></td>
+        </tr>
+		
+		 
+          <tr>
+           <td width="28" align="right">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
+                        <td width="253" ALIGN=LEFT><font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#666666"><span class="txt_arial_8pt_gray">
+                          EP - Ciclo Básico Materiais / Metalúrgica / Nuclear (EC-DCN)</span></font></td>
+                        <td ALIGN=RIGHT><font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#666666"><span class="txt_arial_8pt_gray">55</span></font></td>
+                        <td ALIGN=RIGHT><font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#666666"><span class="txt_arial_8pt_gray">4</span></font></td>
+           <td ALIGN=RIGHT><font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#666666"><span class="txt_arial_8pt_gray">0</span></font></td>
+           <td ALIGN=RIGHT><font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#666666"><span class="txt_arial_8pt_gray">0</span></font></td>
+          </tr>
+		 
+		
+
+		 
+		 
+		 
+		 
+		 		
+	  </table>
+</div>
+
+<BR>
+<div style="border: 2px solid #658CCF; padding: 5px; border-radius: 5px;">
+<table BORDER="0" cellpadding="2" cellspacing="2">
+ <tr>
+                  <td align="right" nowrap><b><font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#000000"><span class="txt_arial_8pt_black">Código 
+                    da Turma:</span></font></b></td>
+    <td><font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#666666"><span class="txt_arial_8pt_gray">
+        2027163  </span></font></td>
+</tr>
+<tr>
+   <td align="right" nowrap><b><font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#000000"><span class="txt_arial_8pt_black">In&iacute;cio:</span></font></b></td>
+    <td><font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#666666"><span class="txt_arial_8pt_gray">
+        01/03/2027</span></font></td>
+  </tr>
+  <tr>
+                  <td align="right" nowrap><b><font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#000000"><span class="txt_arial_8pt_black">Fim:</span></font></b></td>
+    <td><font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#666666"><span class="txt_arial_8pt_gray">
+        07/07/2027</span></font></td>
+  </tr>
+  <tr>
+                  <td align="right" nowrap><b><font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#000000"><span class="txt_arial_8pt_black">Tipo 
+                    da Turma:</span></font></b></td>
+    <td><font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#666666"><span class="txt_arial_8pt_gray">
+        Prática             </span></font></td>
+  </tr>
+  
+  
+  <tr>
+                        <td align="right" nowrap><b><font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#000000"><span class="txt_arial_8pt_black">Observaç&otilde;es:</span></font></b></td>
+    <td><font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#666666"><span class="txt_arial_8pt_gray">Turma preferencialmente para 3º Semestre Ideal do Curso de Engenharia Elétrica.
+Veteranos deverão se inscrever por requerimento durante a retificação de matrícula.//</span></font></td>
+  </tr>
+  
+</table>
+
+
+
+
+
+
+
+
+
+<br>
+<table cellspacing=1 cellpadding=2  border=0>
+    <tr valign="top"  class="txt_verdana_8pt_gray"> 
+		                <td align="left"  ><b><font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#000000"><span class="txt_arial_8pt_black">Hor&aacute;rio</span></font></b></td>
+		                <td align="left"  >&nbsp;</td>
+		                <td align="left" >&nbsp;</td>
+		                <td align="left"  ><b><font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#000000"><span class="txt_arial_8pt_black">Prof(a)</span></font></b>.</td>
+    </tr>
+		 
+		 
+		 
+		 						
+		
+         
+        <tr valign="top"  class="txt_verdana_8pt_gray" > 
+		  
+		  
+                        <td ><font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#666666"><span class="txt_arial_8pt_gray"> sex</span></font></td>
+			 
+   			 
+			 
+			 													
+		  
+		  
+		  
+		  
+		  
+	                    <td > <font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#666666"><span class="txt_arial_8pt_gray"> 13:10</span></font></td>
+			   									  
+		  
+		  
+		  		  
+		  
+		  
+	                    <td w> <font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#666666"><span class="txt_arial_8pt_gray"> 16:40 </span> </font></td>
+			   									  
+		  
+		  
+		  		  
+		  
+		  
+	                    <td > <font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#666666"><span class="txt_arial_8pt_gray"> </span> </font></td>
+		  
+		  
+		  		  
+        </tr>
+		 
+		 
+		 
+		 						
+		
+        		 
+      </table>
+	 
+
+
+
+
+
+
+
+
+
+	  
+	   
+	  
+	  
+	  
+	  
+
+
+
+ 	 <table width="564" border=0 align="center">
+	 <BR>
+	   <tr bgcolor="#658CCF">
+          <td colspan="2">&nbsp;</td>
+          <td width="49" ALIGN=CENTER><font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#FFFFFF"><span class="txt_verdana_8pt_white">Vagas</span></FONT></td>
+          <td width="58" ALIGN=CENTER><font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#FFFFFF"><span class="txt_verdana_8pt_white">Inscritos</span></font></td>
+          <td width="68" ALIGN=CENTER><font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#FFFFFF"><span class="txt_verdana_8pt_white">Pendentes</span></font></td>
+          <td width="82" ALIGN=CENTER><font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#FFFFFF"><span class="txt_verdana_8pt_white">Matriculados</span></font></td>
+       </tr>
+		 	   
+	    <tr>
+		  <td colspan="2" ALIGN=LEFT><font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#000000"><span class="txt_arial_8pt_black">Obrigat&oacute;ria</span></font></td>
+          <td ALIGN=RIGHT><font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#000000"><span class="txt_arial_8pt_black">70</span></font></td>
+          <td ALIGN=RIGHT><font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#000000"><span class="txt_arial_8pt_black">14</span></font></td>
+          <td ALIGN=RIGHT><font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#000000"><span class="txt_arial_8pt_black">0</span></font></td>
+          <td ALIGN=RIGHT><font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#000000"><span class="txt_arial_8pt_black">0</span></font></td>
+        </tr>
+		
+		 
+          <tr>
+           <td width="28" align="right">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
+                        <td width="253" ALIGN=LEFT><font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#666666"><span class="txt_arial_8pt_gray">
+                          EP - Ciclo Básico Engenharia Elétrica (EC-DCN)</span></font></td>
+                        <td ALIGN=RIGHT><font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#666666"><span class="txt_arial_8pt_gray">70</span></font></td>
+                        <td ALIGN=RIGHT><font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#666666"><span class="txt_arial_8pt_gray">14</span></font></td>
+           <td ALIGN=RIGHT><font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#666666"><span class="txt_arial_8pt_gray">0</span></font></td>
+           <td ALIGN=RIGHT><font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#666666"><span class="txt_arial_8pt_gray">0</span></font></td>
+          </tr>
+		 
+		
+
+		 
+		 
+		 
+		 
+		 		
+	  </table>
+</div>
+
+<BR>
+<div style="border: 2px solid #658CCF; padding: 5px; border-radius: 5px;">
+<table BORDER="0" cellpadding="2" cellspacing="2">
+ <tr>
+                  <td align="right" nowrap><b><font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#000000"><span class="txt_arial_8pt_black">Código 
+                    da Turma:</span></font></b></td>
+    <td><font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#666666"><span class="txt_arial_8pt_gray">
+        2027164  </span></font></td>
+</tr>
+<tr>
+   <td align="right" nowrap><b><font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#000000"><span class="txt_arial_8pt_black">In&iacute;cio:</span></font></b></td>
+    <td><font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#666666"><span class="txt_arial_8pt_gray">
+        01/03/2027</span></font></td>
+  </tr>
+  <tr>
+                  <td align="right" nowrap><b><font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#000000"><span class="txt_arial_8pt_black">Fim:</span></font></b></td>
+    <td><font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#666666"><span class="txt_arial_8pt_gray">
+        07/07/2027</span></font></td>
+  </tr>
+  <tr>
+                  <td align="right" nowrap><b><font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#000000"><span class="txt_arial_8pt_black">Tipo 
+                    da Turma:</span></font></b></td>
+    <td><font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#666666"><span class="txt_arial_8pt_gray">
+        Prática             </span></font></td>
+  </tr>
+  
+  
+  <tr>
+                        <td align="right" nowrap><b><font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#000000"><span class="txt_arial_8pt_black">Observaç&otilde;es:</span></font></b></td>
+    <td><font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#666666"><span class="txt_arial_8pt_gray">Turma preferencialmente para 3º Semestre Ideal do Curso de Engenharia Elétrica.
+Veteranos deverão se inscrever por requerimento durante a retificação de matrícula.//</span></font></td>
+  </tr>
+  
+</table>
+
+
+
+
+
+
+
+
+
+<br>
+<table cellspacing=1 cellpadding=2  border=0>
+    <tr valign="top"  class="txt_verdana_8pt_gray"> 
+		                <td align="left"  ><b><font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#000000"><span class="txt_arial_8pt_black">Hor&aacute;rio</span></font></b></td>
+		                <td align="left"  >&nbsp;</td>
+		                <td align="left" >&nbsp;</td>
+		                <td align="left"  ><b><font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#000000"><span class="txt_arial_8pt_black">Prof(a)</span></font></b>.</td>
+    </tr>
+		 
+		 
+		 
+		 						
+		
+         
+        <tr valign="top"  class="txt_verdana_8pt_gray" > 
+		  
+		  
+                        <td ><font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#666666"><span class="txt_arial_8pt_gray"> sex</span></font></td>
+			 
+   			 
+			 
+			 													
+		  
+		  
+		  
+		  
+		  
+	                    <td > <font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#666666"><span class="txt_arial_8pt_gray"> 13:10</span></font></td>
+			   									  
+		  
+		  
+		  		  
+		  
+		  
+	                    <td w> <font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#666666"><span class="txt_arial_8pt_gray"> 16:40 </span> </font></td>
+			   									  
+		  
+		  
+		  		  
+		  
+		  
+	                    <td > <font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#666666"><span class="txt_arial_8pt_gray"> </span> </font></td>
+		  
+		  
+		  		  
+        </tr>
+		 
+		 
+		 
+		 						
+		
+        		 
+      </table>
+	 
+
+
+
+
+
+
+
+
+
+	  
+	   
+	  
+	  
+	  
+	  
+
+
+
+ 	 <table width="564" border=0 align="center">
+	 <BR>
+	   <tr bgcolor="#658CCF">
+          <td colspan="2">&nbsp;</td>
+          <td width="49" ALIGN=CENTER><font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#FFFFFF"><span class="txt_verdana_8pt_white">Vagas</span></FONT></td>
+          <td width="58" ALIGN=CENTER><font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#FFFFFF"><span class="txt_verdana_8pt_white">Inscritos</span></font></td>
+          <td width="68" ALIGN=CENTER><font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#FFFFFF"><span class="txt_verdana_8pt_white">Pendentes</span></font></td>
+          <td width="82" ALIGN=CENTER><font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#FFFFFF"><span class="txt_verdana_8pt_white">Matriculados</span></font></td>
+       </tr>
+		 	   
+	    <tr>
+		  <td colspan="2" ALIGN=LEFT><font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#000000"><span class="txt_arial_8pt_black">Obrigat&oacute;ria</span></font></td>
+          <td ALIGN=RIGHT><font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#000000"><span class="txt_arial_8pt_black">70</span></font></td>
+          <td ALIGN=RIGHT><font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#000000"><span class="txt_arial_8pt_black">18</span></font></td>
+          <td ALIGN=RIGHT><font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#000000"><span class="txt_arial_8pt_black">0</span></font></td>
+          <td ALIGN=RIGHT><font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#000000"><span class="txt_arial_8pt_black">0</span></font></td>
+        </tr>
+		
+		 
+          <tr>
+           <td width="28" align="right">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
+                        <td width="253" ALIGN=LEFT><font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#666666"><span class="txt_arial_8pt_gray">
+                          EP - Ciclo Básico Engenharia Elétrica (EC-DCN)</span></font></td>
+                        <td ALIGN=RIGHT><font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#666666"><span class="txt_arial_8pt_gray">70</span></font></td>
+                        <td ALIGN=RIGHT><font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#666666"><span class="txt_arial_8pt_gray">18</span></font></td>
+           <td ALIGN=RIGHT><font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#666666"><span class="txt_arial_8pt_gray">0</span></font></td>
+           <td ALIGN=RIGHT><font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#666666"><span class="txt_arial_8pt_gray">0</span></font></td>
+          </tr>
+		 
+		
+
+		 
+		 
+		 
+		 
+		 		
+	  </table>
+</div>
+
+</td>
+</tr>
+</table>
+<table>
+  <tr>
+    <td><font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#666666"><A HREF="obterDisciplina?sgldis=4323201" class="link_gray">Clique para consultar
+        as Informações da Disciplina 4323201</A></font></td>
+  </tr>
+</table>
+
+
+						
+				  </td>
+					</tr>
+					<tr> 
+						<td>
+							<!-- hidden
+							
+							 -->
+						</td>
+					</tr>
+					<tr>
+						<td>
+							<!-- acoes
+							<table width="100%" border="0">
+								<tr>
+									
+								</tr>
+							</table>
+							 -->
+						</td>
+					</tr>
+					<tr> 
+						<td>
+							<!-- submit
+							
+							 -->
+						</td>
+					</tr>
+	    </table>
+			</form>
+		</td>
+	</tr>
+</table>
+
+
+
+
+
+
+	
+
+
+<link type="text/css" rel="stylesheet" href="https://uspdigital.usp.br/comumwebdev/libs/usp/main/1.0/home.css"/>
+<table width="100%" border="0" cellspacing=" 0" cellpadding=" 0" align="center">
+  
+  <tr>
+    <td align="center"><font face="Arial, Helvetica, sans-serif" size="1"><hr size="1">
+      <a href='creditos.jsp' class="link_olive" target="_self">Cr&eacute;ditos</a>
+      | <a href="jupColegiadoEmailLista" class="link_olive">Fale conosco</a><br>
+      &copy; 1999 - 2026 - Superintend&ecirc;ncia de Tecnologia da Informa&ccedil;&atilde;o/USP</font>
+    </td>
+  </tr>
+</table>
+
+</body>
+</html>
+			
+
+			
+		</div>
+	</div>
+
+</body>
+</html>

@@ -22,14 +22,17 @@ from __future__ import annotations
 from ..anotacoes import SO_LEITURA, para_o_sdk
 from .cliente import ClienteJupiter, transporte_http
 from .erros import ErroJupiter
-from .ferramentas import agrupar_curriculos, disciplina, requisitos, resolver_secoes
+from .ferramentas import (
+    MAX_SIGLAS_TURMAS, agrupar_curriculos, disciplina, requisitos, resolver_secoes, turmas,
+)
 from . import modulos as _modulos
 from .indice import CacheDoIndice, montar_indice
 
 _NOME_FERRAMENTA = "disciplina"
 _NOME_REQUISITOS = "requisitos"
 _NOME_MODULOS = "modulos"
-_NOMES = (_NOME_FERRAMENTA, _NOME_REQUISITOS, _NOME_MODULOS)
+_NOME_TURMAS = "turmas"
+_NOMES = (_NOME_FERRAMENTA, _NOME_REQUISITOS, _NOME_MODULOS, _NOME_TURMAS)
 
 # O índice dos módulos vive o processo inteiro (7 dias de validade). As outras
 # duas ferramentas montam cliente novo por chamada; esta não pode, porque o
@@ -55,8 +58,8 @@ def listar_ferramentas() -> list[dict]:
                 "'quantos créditos tem PTC3314', 'qual a ementa de MAT2454', 'o "
                 "que cai em PME3344' (programa), 'como é a avaliação'. Por padrão "
                 "vem só nome, créditos e ementa — peça as outras partes em "
-                "`secoes`. Para pré-requisito use a ferramenta `requisitos`. NÃO "
-                "traz horário de aula, sala nem vagas, e não busca por nome: "
+                "`secoes`. Para pré-requisito use a ferramenta `requisitos`; "
+                "para horário de aula e vagas, `turmas`. Não busca por nome: "
                 "precisa da sigla."
             ),
             "inputSchema": {
@@ -114,8 +117,8 @@ def listar_ferramentas() -> list[dict]:
                 "pode ser requisito duro num curso e 'fraco' (dá para "
                 "matricular devendo) em outro, ou correquisito (cursa junto). "
                 "Use para 'o que preciso ter feito antes de PTC3314', 'posso "
-                "pegar essas duas juntas', 'dá pra me matricular devendo'. NÃO "
-                "traz horário, sala nem vagas, e não sabe em que currículo "
+                "pegar essas duas juntas', 'dá pra me matricular devendo'. "
+                "Horário e vagas estão em `turmas`. Não sabe em que currículo "
                 "você está — ela mostra todos e diz qual é curso de ingresso."
             ),
             "inputSchema": {
@@ -181,6 +184,42 @@ def listar_ferramentas() -> list[dict]:
                 "additionalProperties": False,
             },
             # Mesma leitura do mesmo catálogo público.
+            "annotations": SO_LEITURA,
+        },
+        {
+            "name": _NOME_TURMAS,
+            "description": (
+                "As turmas publicadas no JupiterWeb (USP) para uma ou mais "
+                "disciplinas, pela sigla: código da turma, tipo (teórica, "
+                "prática), dia da semana e horário de cada aula, professor, "
+                "observações e vagas por categoria (obrigatória, optativa "
+                "eletiva, livre) com a reserva de cada uma para curso ou "
+                "unidade. Use para montar a grade da matrícula: 'quero as "
+                "tardes livres', 'essas duas batem horário?', 'qual turma de "
+                "MAT2453 é de manhã', 'ainda tem vaga de optativa em PSI3541'. "
+                f"Aceita até {MAX_SIGLAS_TURMAS} siglas numa chamada — peça "
+                "todas as candidatas juntas. Mostra só o período que o Jupiter "
+                "publica agora. NÃO sabe seu curso, o que você já cursou, nem "
+                "matricula: isso é o Jupiter com login, que ela não acessa."
+            ),
+            "inputSchema": {
+                "type": "object",
+                "properties": {
+                    "siglas": {
+                        "type": "array",
+                        "items": {"type": "string"},
+                        "minItems": 1,
+                        "maxItems": MAX_SIGLAS_TURMAS,
+                        "description": (
+                            "Siglas das disciplinas, como PTC3313 ou 4323201. "
+                            "Espaço e caixa não importam."
+                        ),
+                    },
+                },
+                "required": ["siglas"],
+                "additionalProperties": False,
+            },
+            # Página pública de consulta: ler a turma não inscreve ninguém nela.
             "annotations": SO_LEITURA,
         },
     ]
@@ -300,6 +339,86 @@ def formatar_requisitos(ficha: dict) -> str:
     return "\n".join(linhas)
 
 
+_DIAS_ORDEM = {d: i for i, d in enumerate(("seg", "ter", "qua", "qui", "sex", "sab", "dom"))}
+
+
+def _linha_de_vaga(v: dict) -> str:
+    inscritos = v["inscritos"]
+    texto = f"{v['categoria']} {v['vagas']}, {inscritos} inscrito{'' if inscritos == 1 else 's'}"
+    if v["matriculados"]:
+        texto += f", {v['matriculados']} matriculados"
+    reservas = v["reservas"]
+    if len(reservas) == 1:
+        texto += f" (para {reservas[0]['para']})"
+    elif reservas:
+        texto += " (" + "; ".join(f"{r['para']}: {r['vagas']}" for r in reservas) + ")"
+    return texto
+
+
+def _bloco_da_turma(t: dict, *, com_datas: bool) -> list[str]:
+    horarios = sorted(t["horarios"], key=lambda h: (_DIAS_ORDEM.get(h["dia"], 9), h["inicio"]))
+    quando = ", ".join(f"{h['dia']} {h['inicio']}–{h['fim']}" for h in horarios)
+    cabeca = f"  {t['codigo']} {t['tipo']} · {quando or 'sem horário publicado'}"
+    if com_datas:
+        cabeca += f" · {t['inicio']} a {t['fim']}"
+    linhas = [cabeca]
+
+    # "(R) Nome" é como a página marca o responsável pela turma.
+    professores = list(dict.fromkeys(
+        (p[3:].strip() + " (responsável)") if p.startswith("(R)") else p
+        for h in horarios for p in h["professores"]
+    ))
+    if professores:
+        linhas.append("    Prof.: " + ", ".join(professores))
+    # Categoria com zero vaga e zero inscrito não decide nada: sai, e a
+    # contagem do que saiu fica na própria linha (Invariante 7).
+    vagas = [v for v in t["vagas"] if v["vagas"] or v["inscritos"]]
+    omitidas = len(t["vagas"]) - len(vagas)
+    if vagas:
+        linha = "    Vagas: " + " · ".join(_linha_de_vaga(v) for v in vagas)
+        if omitidas:
+            linha += f" (+{omitidas} categoria(s) com zero vaga)"
+        linhas.append(linha)
+    elif t["vagas"]:
+        linhas.append("    Vagas: nenhuma vaga em categoria nenhuma")
+    else:
+        linhas.append("    Vagas: a página não traz a tabela de vagas desta turma")
+    if t["observacoes"]:
+        linhas.append(f"    Obs.: {t['observacoes']}")
+    return linhas
+
+
+def formatar_turmas(resultado: dict) -> str:
+    """Texto para o modelo montar grade: uma linha de horário por turma.
+
+    O horário vem na primeira linha da turma, ordenado por dia, porque é o que
+    decide "tarde livre" e "bate horário"; vagas e observação vêm embaixo.
+    """
+    linhas: list[str] = []
+    for d in resultado["disciplinas"]:
+        if linhas:
+            linhas.append("")
+        if d["situacao"] == "sem_oferecimento":
+            linhas.append(f"{d['sigla']} — nenhuma turma publicada agora (ver aviso).")
+            continue
+        if d["situacao"] == "erro":
+            linhas.append(f"{d['sigla']} — não consegui ler: {d['erro']}")
+            continue
+        ts = d["turmas"]
+        periodos = {(t["inicio"], t["fim"]) for t in ts}
+        cabeca = f"{d['sigla']} — {d['nome']} · {len(ts)} turma{'s' if len(ts) != 1 else ''}"
+        if len(periodos) == 1:
+            ini, fim = periodos.pop()
+            cabeca += f" · {ini} a {fim}"
+        linhas.append(cabeca)
+        for t in ts:
+            linhas.extend(_bloco_da_turma(t, com_datas=len({(x["inicio"], x["fim"]) for x in ts}) > 1))
+
+    for aviso in resultado.get("avisos") or ():
+        linhas.append(f"\n⚠ {aviso}")
+    return "\n".join(linhas)
+
+
 def chamar_ferramenta(nome: str, argumentos: dict, *, cliente=None) -> str:
     """Despacha para a ferramenta pedida, ou levanta erro legível.
 
@@ -336,6 +455,9 @@ def chamar_ferramenta(nome: str, argumentos: dict, *, cliente=None) -> str:
 
     if nome == _NOME_REQUISITOS:
         return formatar_requisitos(requisitos(argumentos["sigla"], cliente=cliente))
+
+    if nome == _NOME_TURMAS:
+        return formatar_turmas(turmas(argumentos["siglas"], cliente=cliente))
 
     idiomas = ("pt", "en") if argumentos.get("ingles") else ("pt",)
     return formatar(
@@ -424,6 +546,12 @@ def main() -> None:
         except ErroJupiter as exc:
             raise ToolError(str(exc)) from exc
 
+    def _turmas_mcp(siglas) -> str:
+        try:
+            return chamar_ferramenta(_NOME_TURMAS, {"siglas": siglas})
+        except ErroJupiter as exc:
+            raise ToolError(str(exc)) from exc
+
     # O SDK lê a ASSINATURA, não o inputSchema declarado (§9, 31/08/2026): sem
     # isto, o aviso de que sem `codcur` não há pré-requisito não chega ao modelo.
     anotar(
@@ -440,11 +568,13 @@ def main() -> None:
     anotar(_requisitos, por_nome[_NOME_REQUISITOS]["inputSchema"], {"sigla": str})
     anotar(_modulos_mcp, por_nome[_NOME_MODULOS]["inputSchema"],
            {"busca": str, "disciplina": str})
+    anotar(_turmas_mcp, por_nome[_NOME_TURMAS]["inputSchema"], {"siglas": list[str]})
 
     for descritor, funcao in (
         (por_nome[_NOME_FERRAMENTA], _disciplina),
         (por_nome[_NOME_REQUISITOS], _requisitos),
         (por_nome[_NOME_MODULOS], _modulos_mcp),
+        (por_nome[_NOME_TURMAS], _turmas_mcp),
     ):
         # `annotations` sai do MESMO descritor que a descrição e o schema, e o
         # laço garante que ferramenta nova não fique de fora por esquecimento:

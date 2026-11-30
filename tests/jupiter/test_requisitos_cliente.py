@@ -31,17 +31,20 @@ class GravadorGet:
 # --- política de caminho ---------------------------------------------------
 
 def test_t59_caminho_fora_da_allowlist_e_negado():
-    """`obterTurma` existe, é do mesmo host e traz nome de professor e sala.
-    Não estar na fatia tem que bastar para ser negado."""
-    decisao = politica.decidir_caminho("obterTurma")
+    """`jupCarreira` existe, é do mesmo host e não é de nenhuma fatia. Não
+    estar na allowlist tem que bastar para ser negado. (Até 30/11/2026 o
+    exemplo era `obterTurma`, que entrou com a ferramenta turmas.)"""
+    decisao = politica.decidir_caminho("jupCarreira")
 
     assert not decisao.permitida
-    assert "obterTurma" in decisao.motivo
+    assert "jupCarreira" in decisao.motivo
 
 
 def test_t60_os_caminhos_permitidos_sao_os_das_fatias():
     assert politica.decidir_caminho("listarCursosRequisitos").permitida
-    assert politica.CAMINHOS_PERMITIDOS == frozenset({"listarCursosRequisitos", "jupCursoLista"})
+    assert politica.CAMINHOS_PERMITIDOS == frozenset(
+        {"listarCursosRequisitos", "jupCursoLista", "obterTurma"}
+    )
 
 
 # --- cliente ---------------------------------------------------------------

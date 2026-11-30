@@ -50,10 +50,17 @@ CONSULTAS_PERMITIDAS: dict[str, str] = {
 # período, sem pessoa. É o ÚNICO lugar onde os módulos aparecem — nenhuma
 # consulta DWR lista os currículos "anteriores".
 #
-# `obterTurma` fica de fora e é o caso que mostra por quê: mesmo host, mesmo
-# parâmetro (a sigla), e traz nome de professor e sala — 110 kB de dado que a
-# fatia não pediu.
-CAMINHOS_PERMITIDOS: frozenset[str] = frozenset({"listarCursosRequisitos", "jupCursoLista"})
+# `obterTurma` (30/11/2026) é a página de turmas: dia, hora, professor, vagas.
+# Até esta data ficava de fora — "dado que a fatia não pediu". A pergunta
+# chegou na semana da matrícula ("quero as tardes livres"), e não há outra fonte
+# de horário: nenhuma consulta DWR de turma existe (§5.3 do recon). Entra com
+# cache de uma hora, não de semestre, porque traz inscritos (§9, 30/11/2026).
+#
+# Continua fora tudo o que tem sessão: a matrícula em si, o histórico, o
+# "meu Jupiter". Esta allowlist só tem página pública, sem login.
+CAMINHOS_PERMITIDOS: frozenset[str] = frozenset(
+    {"listarCursosRequisitos", "jupCursoLista", "obterTurma"}
+)
 
 # A fatia de requisitos (14/09) acrescentou duas consultas de navegação. Elas
 # não respondem pergunta nenhuma sozinhas: servem para dizer se um `codcur` é

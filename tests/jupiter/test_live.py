@@ -1,4 +1,4 @@
-"""T38-T40, T74-T75 e T128: canário contra uspdigital.usp.br.
+"""T38-T40, T74-T75, T128 e T129: canário contra uspdigital.usp.br.
 
 Até 14/09, no máximo três requisições reais por execução, escolhidas à mão.
 O T128 (26/10) faz ~102 — as duas listas de curso da Poli e ficha + grade de
@@ -138,3 +138,21 @@ def test_t128_o_indice_real_monta_em_menos_de_60_s_e_acha_pmr3508():
         m.codigo == "3112/5000" and any(d.sigla == "PMR3508" for d in m.disciplinas)
         for m in ind.modulos
     ), "PMR3508 saiu de Mecatrônica Avançada (3112/5000)"
+
+
+@ao_vivo
+def test_t129_a_pagina_de_turmas_ainda_tem_a_forma_que_o_recorte_espera():
+    """MAT2453 (Cálculo I) é oferecida nos dois semestres, então a página
+    real deve ter turma em qualquer época. Se o recorte achar zero turma ou
+    turma sem horário, o layout mudou. Uma requisição (§9, 30/11/2026)."""
+    from usp_mcp.jupiter import turmas
+
+    bruto = cliente.ClienteJupiter(cliente.transporte_http).obter_turmas("MAT2453")
+    oferta = turmas.recortar(bruto)
+
+    assert oferta.sigla == "MAT2453"
+    assert oferta.turmas, "MAT2453 sem turma: layout mudou ou a oferta saiu"
+    assert all(t.horarios for t in oferta.turmas if t.tipo == "Teórica"), (
+        "turma teórica sem horário recortado: a tabela de horário mudou de forma"
+    )
+    assert any(v.vagas for t in oferta.turmas for v in t.vagas)

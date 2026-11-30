@@ -16,7 +16,7 @@ pytestmark = pytest.mark.politica
 def test_t67_o_servidor_expoe_tres_ferramentas():
     nomes = [f["name"] for f in server.listar_ferramentas()]
 
-    assert nomes == ["disciplina", "requisitos", "modulos"]
+    assert nomes == ["disciplina", "requisitos", "modulos", "turmas"]
 
 
 def test_t68_requisitos_pede_so_a_sigla():

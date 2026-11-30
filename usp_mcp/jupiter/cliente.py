@@ -35,7 +35,8 @@ from usp_mcp.jupiter.erros import ConsultaNegada, JupiterIndisponivel, RespostaI
 from usp_mcp.jupiter.politica import CONSULTAS_PERMITIDAS
 
 __all__ = ["ClienteJupiter", "transporte_http", "transporte_get_http", "ConsultaNegada",
-           "CONSULTAS_PERMITIDAS", "URL_BASE", "URL_PAGINA", "AGENTE", "TTL_PADRAO", "CODCG_POLI"]
+           "CONSULTAS_PERMITIDAS", "URL_BASE", "URL_PAGINA", "AGENTE", "TTL_PADRAO", "TTL_TURMAS",
+           "CODCG_POLI"]
 
 URL_BASE = "https://uspdigital.usp.br/jupiterweb/dwr/call/plaincall"
 
@@ -54,6 +55,14 @@ CODCG_POLI = "3"
 # Um semestre. O dado desta fatia é ementa, crédito e pré-requisito — muda entre
 # semestres, e nunca por causa de uma pergunta repetida.
 TTL_PADRAO = 60 * 60 * 24 * 120
+
+# Uma hora, para a página de turmas (§9, 30/11/2026). O horário muda por
+# semestre, mas a mesma página traz inscritos e matriculados, que durante a
+# matrícula mudam a cada minuto — medido: 1 inscrito em PSI3541 numa leitura das
+# 15:31. Um semestre de cache entregaria a contagem do primeiro dia até julho.
+# Uma hora ainda poupa a USP da pergunta repetida, que é o que o Invariante 5
+# pede, e a saída diz quão velha a contagem pode estar.
+TTL_TURMAS = 60 * 60
 
 _TEMPO_LIMITE = 20
 
@@ -125,6 +134,20 @@ def _e_a_lista_de_cursos(bruto: bytes) -> bool:
     """Se o corpo tem a forma da lista de cursos. Não lê conteúdo."""
     texto = bruto.decode("iso-8859-1", errors="replace")
     return bool(_TITULO_JUPITER.search(texto) and _LINK_GRADE.search(texto))
+
+
+# A página de turmas (§9, 30/11/2026). Tem DUAS respostas legítimas, e o
+# marcador aceita as duas: a lista ("Lista de Turmas") e a mensagem de que não
+# há turma publicada para a sigla — medida em PSI3323, PTC3314 e PMR3508, que
+# são de 2º semestre ou fora de oferta em 2027/1. Página de manutenção e tela de
+# login não trazem nenhuma das duas frases.
+_TURMAS_OU_SEM_OFERTA = re.compile(r"Lista de Turmas|existe oferecimento para a sigla", re.I)
+
+
+def _e_a_pagina_de_turmas(bruto: bytes) -> bool:
+    """Se o corpo tem a forma da página de turmas. Não lê conteúdo."""
+    texto = bruto.decode("iso-8859-1", errors="replace")
+    return bool(_TITULO_JUPITER.search(texto) and _TURMAS_OU_SEM_OFERTA.search(texto))
 
 
 def _detalhe(erro: BaseException) -> str:
@@ -211,12 +234,14 @@ class ClienteJupiter:
 
     def __init__(self, transporte, *, transporte_get=transporte_get_http,
                  agente: str = AGENTE, relogio=time.monotonic,
-                 ttl: int = TTL_PADRAO, permitir_escrita: bool = False):
+                 ttl: int = TTL_PADRAO, ttl_turmas: int = TTL_TURMAS,
+                 permitir_escrita: bool = False):
         self._transporte = transporte
         self._transporte_get = transporte_get
         self._agente = agente
         self._relogio = relogio
         self._ttl = ttl
+        self._ttl_turmas = ttl_turmas
         self._permitir_escrita = permitir_escrita
         self._cache: dict[tuple, tuple[float, object]] = {}
         # Uma requisição por vez. Não é thread-safety por acaso: é o Invariante 5.
@@ -263,7 +288,7 @@ class ClienteJupiter:
     # --- a segunda superfície: páginas HTML do mesmo host -------------------
 
     def _pagina(self, *, caminho: str, url: str, chave: tuple, e_a_certa, erro_forma: str,
-                erro_status: str) -> bytes:
+                erro_status: str, ttl: int | None = None) -> bytes:
         """GET de página pública: allowlist de CAMINHO, cache, status e forma.
 
         A forma é validada ANTES de gravar no cache: com TTL de semestre,
@@ -273,9 +298,10 @@ class ClienteJupiter:
         if not decisao.permitida:
             raise ConsultaNegada(decisao.motivo)
 
+        validade = self._ttl if ttl is None else ttl
         with self._porta:
             guardado = self._cache.get(chave)
-            if guardado is not None and self._relogio() - guardado[0] < self._ttl:
+            if guardado is not None and self._relogio() - guardado[0] < validade:
                 return guardado[1]
 
             status, bruto = self._transporte_get(url, {"User-Agent": self._agente})
@@ -312,6 +338,31 @@ class ClienteJupiter:
                 "de manutenção, tela de login e corpo vazio, que também vêm "
                 "com 200. NÃO leia isto como 'a disciplina não exige nada' — "
                 "nada foi lido sobre as exigências dela."
+            ),
+        )
+
+    def obter_turmas(self, sigla: str) -> bytes:
+        """A página crua de turmas da disciplina, em bytes.
+
+        Cache de UMA HORA (`TTL_TURMAS`), não de semestre: a página carrega
+        inscritos e matriculados, que mudam durante a matrícula.
+        """
+        return self._pagina(
+            caminho="obterTurma",
+            url=f"{URL_PAGINA}/obterTurma?sgldis={quote(sigla, safe='')}",
+            chave=("pagina", "obterTurma", sigla),
+            e_a_certa=_e_a_pagina_de_turmas,
+            ttl=self._ttl_turmas,
+            erro_status=(
+                "o JupiterWeb respondeu HTTP {status} para a página de turmas. "
+                "A página de erro dele não vem com 200, então isto é falha."
+            ),
+            erro_forma=(
+                "o JupiterWeb respondeu HTTP 200, mas o que veio não é a página "
+                f"de turmas de {sigla}: não há nela nem a lista de turmas nem o "
+                "aviso de que não há oferecimento. É o que acontece com página "
+                "de manutenção e tela de login. NÃO leia isto como 'a disciplina "
+                "não tem turma' — nada foi lido sobre as turmas dela."
             ),
         )
 

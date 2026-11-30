@@ -27,7 +27,8 @@ from __future__ import annotations
 import re
 
 from . import requisitos as _recorte
-from .erros import ErroJupiter
+from . import turmas as _turmas
+from .erros import ErroJupiter, RespostaInvalida
 
 # O nome da consulta NUNCA aparece nesta camada: quem o conhece é a política.
 # Uma ferramenta que aceite o nome da consulta como argumento deixa de ter
@@ -286,3 +287,107 @@ def agrupar_curriculos(curriculos: list[dict]) -> list[tuple[tuple, list[dict]]]
         )
         grupos.setdefault(chave, []).append(curriculo)
     return sorted(grupos.items(), key=lambda item: (item[0] == (), -len(item[1]), item[0]))
+
+
+# --- a fatia de 30/11: turmas e horário, para montar a grade -----------------
+
+# Montar grade é pedir várias disciplinas de uma vez (o 4º ano inteiro, mais o
+# que der do módulo). Uma chamada por sigla obrigaria o modelo a dez chamadas
+# para uma pergunta — o critério 2 do §5. O teto existe porque cada sigla é uma
+# requisição à USP (Invariante 5), e está dito no erro, não aplicado calado.
+MAX_SIGLAS_TURMAS = 12
+
+_SEM_OFERECIMENTO = (
+    "O JupiterWeb diz que não há turma publicada agora para {siglas}. A página "
+    "só mostra o período em aberto, então as causas possíveis são: a disciplina "
+    "é dada no outro semestre, não foi oferecida neste, ou a sigla não existe — "
+    "a página dá a mesma resposta para as três. NÃO conclua que a disciplina "
+    "acabou; a ferramenta disciplina confirma se a sigla existe."
+)
+
+AVISO_TURMAS = (
+    "Vagas e inscritos mudam durante a matrícula, e esta leitura pode ter até "
+    "1 hora. A reserva entre parênteses diz para que curso ou unidade é a vaga: "
+    "esta ferramenta não sabe o seu curso, nem o que você já cursou — o Jupiter "
+    "com login sabe, e ela não acessa."
+)
+
+
+def _turma_em_dict(t) -> dict:
+    return {
+        "codigo": t.codigo,
+        "tipo": t.tipo,
+        "inicio": t.inicio,
+        "fim": t.fim,
+        "observacoes": t.observacoes,
+        "horarios": [
+            {"dia": h.dia, "inicio": h.inicio, "fim": h.fim, "professores": list(h.professores)}
+            for h in t.horarios
+        ],
+        "vagas": [
+            {
+                "categoria": v.categoria,
+                "vagas": v.vagas,
+                "inscritos": v.inscritos,
+                "matriculados": v.matriculados,
+                "reservas": [
+                    {"para": r.para, "vagas": r.vagas, "inscritos": r.inscritos}
+                    for r in v.reservas
+                ],
+            }
+            for v in t.vagas
+        ],
+    }
+
+
+def turmas(siglas, *, cliente) -> dict:
+    """As turmas publicadas de cada sigla: horário, professor, vagas.
+
+    Uma sigla que falha não derruba as outras: a falha sai na linha dela, com
+    a mensagem legível (Invariante 6). Se TODAS falharem, o primeiro erro sobe
+    — uma resposta só de erros pareceria resposta.
+    """
+    if isinstance(siglas, str):
+        siglas = re.split(r"[,;\s]+", siglas)
+    pedidas = list(dict.fromkeys(normalizar_sigla(s) for s in siglas if str(s).strip()))
+    if not pedidas:
+        raise ErroJupiter("nenhuma sigla pedida. Passe ao menos uma, como PTC3313.")
+    if len(pedidas) > MAX_SIGLAS_TURMAS:
+        raise ErroJupiter(
+            f"{len(pedidas)} siglas numa chamada; o teto é {MAX_SIGLAS_TURMAS}, "
+            "porque cada uma é uma requisição à USP. Divida em duas chamadas."
+        )
+
+    disciplinas: list[dict] = []
+    erros: list[ErroJupiter] = []
+    for sigla in pedidas:
+        try:
+            bruto = cliente.obter_turmas(sigla)
+            try:
+                oferta = _turmas.recortar(bruto)
+            except _turmas.SemOferecimento:
+                disciplinas.append({"sigla": sigla, "situacao": "sem_oferecimento"})
+                continue
+            except ValueError as exc:
+                raise RespostaInvalida(f"{exc} Sigla {sigla}.") from exc
+        except ErroJupiter as exc:
+            erros.append(exc)
+            disciplinas.append({"sigla": sigla, "situacao": "erro", "erro": str(exc)})
+            continue
+        disciplinas.append({
+            "sigla": oferta.sigla or sigla,
+            "nome": oferta.nome,
+            "situacao": "com_turma",
+            "turmas": [_turma_em_dict(t) for t in oferta.turmas],
+        })
+
+    if erros and len(erros) == len(pedidas):
+        raise erros[0]
+
+    avisos = []
+    sem = [d["sigla"] for d in disciplinas if d["situacao"] == "sem_oferecimento"]
+    if sem:
+        avisos.append(_SEM_OFERECIMENTO.format(siglas=", ".join(sem)))
+    if any(d["situacao"] == "com_turma" for d in disciplinas):
+        avisos.append(AVISO_TURMAS)
+    return {"disciplinas": disciplinas, "avisos": avisos}

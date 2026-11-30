@@ -9,7 +9,7 @@ pytestmark = pytest.mark.politica
 
 def test_t124_o_servidor_expoe_tres_ferramentas_e_modulos_so_le():
     por_nome = {f["name"]: f for f in server.listar_ferramentas()}
-    assert list(por_nome) == ["disciplina", "requisitos", "modulos"]
+    assert list(por_nome) == ["disciplina", "requisitos", "modulos", "turmas"]
     m = por_nome["modulos"]
     assert set(m["inputSchema"]["properties"]) == {"busca", "disciplina"}
     assert m["inputSchema"].get("required", []) == []

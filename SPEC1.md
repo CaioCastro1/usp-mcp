@@ -4927,3 +4927,61 @@ antes do pai. Testes T129–T131 em `tests/moodle/test_cliente.py`; o T131 confe
 
 **O que ficou de fora.** A USP não foi avisada por aqui. O conserto do lado deles é
 servir a cadeia certa, e nada neste projeto depende disso.
+
+### 30/11/2026 — Jupiter: horário de turma entra, pela página obterTurma, com cache de uma hora
+
+A pergunta veio na semana em que a matrícula de 2027/1 abriu: "quero as tardes livres,
+pegando tudo do 4º ano da Elétrica e o que der do módulo de eletrônica avançada". As
+três ferramentas do Jupiter respondem o que é cada disciplina, o que ela exige e em
+que módulo está; nenhuma sabe **dia e hora de aula**, e é isso que decide "tarde
+livre". Critérios do §5: (1) é pergunta real e repetida a cada semestre; (2) uma
+chamada, porque a ferramenta aceita até 12 siglas de uma vez; (3) pouco contexto,
+medido abaixo.
+
+**O que foi medido (30/11, dado público, sem credencial).** `obterTurma?sgldis=` em
+sete siglas. MAT2453 (17 turmas), PTC3313 (1, dois professores por horário),
+PSI3541 (1, reserva de vaga dividida em duas), 4323201 (13 práticas sem professor
+publicado) e PSI3323/PTC3314/PMR3508, que respondem "Não existe oferecimento para a
+sigla" — PSI3323 tinha 9 turmas em 2026/2. Conclusões:
+
+- a página mostra **só o período em aberto** (hoje, 01/03/2027 a 07/07/2027). Sigla sem
+  turma é disciplina do outro semestre, não oferecida, ou inexistente, e a página não
+  distingue as três. A saída diz isso em vez de "não tem turma";
+- a forma do bloco de turma é a mesma nas quatro com turma: cabeçalho em pares
+  rótulo/valor, tabela de horário (linha com dia e hora vazios é **outro professor do
+  mesmo horário**, não horário novo), e tabela de vagas em que a linha recuada é a
+  reserva da categoria para um curso ou unidade;
+- a página traz **inscritos**, que mudam a cada minuto durante a matrícula (PSI3541 tinha 1
+  às 15:31).
+
+**Decisões.**
+
+- `obterTurma` entra na allowlist de caminho. A política de 26/10 a deixava de fora
+  como "dado que a fatia não pediu"; agora há pergunta que pede. Nada com login entra:
+  matrícula, histórico e "meu Jupiter" seguem fora, e a ferramenta diz que não sabe o
+  curso nem o histórico de quem pergunta.
+- **Cache de uma hora** (`TTL_TURMAS`), não de semestre. O Invariante 5 manda casar o
+  TTL com a taxa de mudança do dado, e o dado que muda mais rápido nesta página é a
+  contagem de inscritos. O TT12 trava a regra com relógio injetado; o TT13 garante que
+  o TTL curto não vaza para requisitos.
+- **Várias siglas por chamada, teto de 12**: montar grade é pedir o ano inteiro de uma
+  vez, e cada sigla é uma requisição à USP. Uma sigla que falha sai na linha dela, sem
+  derrubar as outras; se todas falharem, o erro sobe.
+- **Fixtures higienizadas** (`html-turmas-*.html`): professor vira "Professor(a)
+  Sintetico X", e o TT2 falha se um nome não sintético entrar. Fecha o item de 31/08
+  do BACKLOG. O cru segue no `.gitignore`.
+
+**Custo.** MAT2453: 188.022 B crus → 4.338 B de saída (2,3%). Disciplina de fim de curso
+tem uma turma, ~500 B. O `tools/list` do Jupiter foi de 4.066 B para 5.193 B
+(`MEDIDO_ESTATICO_JUPITER`).
+
+**Descartado.** Uma sigla por chamada (dez chamadas para uma pergunta). Detectar
+conflito de horário no servidor: com o horário na primeira linha de cada turma, o modelo
+cruza sem ajuda, e um "conflito" calculado aqui precisaria saber qual turma a pessoa
+escolheu. Sala como campo: ela só aparece às vezes, como texto livre em "Observações", e
+sai lá.
+
+**O que fica em aberto.** "4º ano da Elétrica" depende da ênfase, e a ferramenta não
+monta a lista de disciplinas de um semestre ideal: isso é `pubGradeCurricular`, já na
+allowlist, sem ferramenta própria. Canário: T129 em `tests/jupiter/test_live.py`
+(MAT2453, oferecida nos dois semestres), verde em 30/11.

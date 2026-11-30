@@ -377,6 +377,13 @@ Isso é a fronteira do projeto: o Jupiter dá API para o que muda por semestre-e
 (estável) e HTML para o que muda por semestre-oferecimento (volátil) — exatamente o
 contrário do que seria conveniente.
 
+**Atualização de 30/11/2026.** Medido em sete siglas na semana da matrícula de 2027/1
+(MAT2453, PSI3323, PTC3313, PTC3314, PMR3508, 4323201 e PSI3541): a forma do bloco
+de turma é a mesma nas que têm turma, a página só mostra o período em aberto, e a
+sigla sem turma nesse período devolve "Não existe oferecimento para a sigla X" (com o
+"ã" já trocado por "?" no corpo). O "maior buraco" do §7 fechou com isso: o recorte
+vive em `usp_mcp/jupiter/turmas.py`, e a decisão no §9 do SPEC1 de 30/11/2026.
+
 ### 5.4 Vínculo do aluno — **não existe sem login**
 
 Nada de "minhas disciplinas", nota, histórico ou matrícula na superfície pública. Tudo isso

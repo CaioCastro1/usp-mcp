@@ -44,11 +44,11 @@ def test_t102_as_duas_consultas_da_fatia_passam_so_pelo_metodo_delas(metodo, con
 
 
 @pytest.mark.politica
-def test_t103_jupcursolista_passa_e_obterturma_continua_negado():
+def test_t103_jupcursolista_passa_e_o_resto_continua_negado():
     assert politica.decidir_caminho("jupCursoLista").permitida
-    negado = politica.decidir_caminho("obterTurma")
+    negado = politica.decidir_caminho("jupCarreira")
     assert not negado.permitida
-    assert "obterTurma" in negado.motivo
+    assert "jupCarreira" in negado.motivo
 
 
 def _cliente(respostas_modulos, lista_n, lista_v, *, status=200):

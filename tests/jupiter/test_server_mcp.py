@@ -33,8 +33,8 @@ def test_t41_descricao_fala_a_lingua_de_quem_pergunta():
     for vocabulario in ("crédito", "ementa", "pré-requisito", "sigla"):
         assert vocabulario in descricao.lower()
 
-    # Invariante 7 na própria descrição: dizer o que NÃO faz evita que o modelo
-    # prometa horário de aula, que é scraping frágil e ficou fora da fatia.
+    # Invariante 7 na própria descrição: dizer onde o horário de aula está (a
+    # ferramenta `turmas`, desde 30/11/2026) evita que o modelo o prometa daqui.
     assert "horário" in descricao.lower()
 
     assert ferramenta["inputSchema"]["required"] == ["sigla"]

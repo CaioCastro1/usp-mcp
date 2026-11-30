@@ -59,7 +59,7 @@ def test_t45_main_registra_a_ferramenta_no_sdk_instalado(servidor_montado):
 
     # Registrar por índice deixava a segunda ferramenta declarada e nunca
     # anunciada (achado do handshake, 14/09). A asserção é sobre o CONJUNTO.
-    assert sorted(f.name for f in ferramentas) == ["disciplina", "modulos", "requisitos"]
+    assert sorted(f.name for f in ferramentas) == ["disciplina", "modulos", "requisitos", "turmas"]
     assert servidor_montado["transporte"] == "stdio", (
         "o adaptador deixou de escutar em stdio — o .mcp.json fala stdio"
     )
@@ -95,8 +95,9 @@ def test_t46_schema_derivado_casa_com_o_declarado(servidor_montado):
         # disciplina nenhuma. `modulos` não tem obrigatório (lista tudo).
         obrigatorios = declaradas[ferramenta.name]["inputSchema"].get("required", [])
         assert ferramenta.input_schema.get("required", []) == obrigatorios
-        if ferramenta.name != "modulos":
-            assert obrigatorios == ["sigla"]
+        # `turmas` pede `siglas` (lista): montar grade é pedir várias de uma vez.
+        esperado = {"modulos": [], "turmas": ["siglas"]}.get(ferramenta.name, ["sigla"])
+        assert obrigatorios == esperado
 
 
 @pytest.mark.contrato
