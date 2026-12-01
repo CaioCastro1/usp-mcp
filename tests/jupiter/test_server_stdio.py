@@ -95,8 +95,9 @@ def test_t46_schema_derivado_casa_com_o_declarado(servidor_montado):
         # disciplina nenhuma. `modulos` não tem obrigatório (lista tudo).
         obrigatorios = declaradas[ferramenta.name]["inputSchema"].get("required", [])
         assert ferramenta.input_schema.get("required", []) == obrigatorios
-        # `turmas` pede `siglas` (lista): montar grade é pedir várias de uma vez.
-        esperado = {"modulos": [], "turmas": ["siglas"]}.get(ferramenta.name, ["sigla"])
+        # `turmas` tem duas entradas (siglas, ou curso + semestres): nenhuma é
+        # obrigatória no schema, e a ferramenta recusa a chamada sem nenhuma.
+        esperado = {"modulos": [], "turmas": []}.get(ferramenta.name, ["sigla"])
         assert obrigatorios == esperado
 
 

@@ -41,6 +41,7 @@ servidor. Clique na imagem para ver o vídeo.
 | "O que preciso ter feito antes de MAT2454?" | Pré-requisitos, pelo seu currículo |
 | "Qual módulo da Poli tem menor carga?" | Os módulos e percursos da Poli por curso, com a carga exigida; as disciplinas de um módulo; em que módulo uma disciplina aparece |
 | "Quero as tardes livres: que turmas dessas disciplinas são de manhã?" | As turmas publicadas de até 12 disciplinas de uma vez: dia e horário de cada aula, professor, observações e vagas por categoria |
+| "Que turmas tem o 4º ano de Elétrica com ênfase em Telecom?" | As mesmas turmas, com as disciplinas tiradas da grade do curso e dos semestres que você disser (só Poli) |
 
 Bandejão e JupiterWeb funcionam para qualquer pessoa. O e-Disciplinas mostra as **suas**
 disciplinas, então ele precisa de uma chave sua, e obter essa chave dá um pouco mais de

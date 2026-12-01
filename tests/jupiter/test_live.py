@@ -1,4 +1,4 @@
-"""T38-T40, T74-T75, T128 e T129: canário contra uspdigital.usp.br.
+"""T38-T40, T74-T75, T128-T130: canário contra uspdigital.usp.br.
 
 Até 14/09, no máximo três requisições reais por execução, escolhidas à mão.
 O T128 (26/10) faz ~102 — as duas listas de curso da Poli e ficha + grade de
@@ -156,3 +156,18 @@ def test_t129_a_pagina_de_turmas_ainda_tem_a_forma_que_o_recorte_espera():
         "turma teórica sem horário recortado: a tabela de horário mudou de forma"
     )
     assert any(v.vagas for t in oferta.turmas for v in t.vagas)
+
+
+@ao_vivo
+def test_t130_eletrica_telecom_no_7o_semestre_ainda_resolve_para_um_curriculo():
+    """O desempate pelo dado de 01/12: dos seis currículos que casam com
+    "elétrica telecom", só o 3032/3160 tem disciplina no 7º semestre. Se isso
+    mudar (o 3033 publicar a parte da ênfase, por exemplo), a resposta passa a
+    listar candidatos — e esta medição precisa ser refeita no §9."""
+    from usp_mcp.jupiter import curriculo
+
+    c = cliente.ClienteJupiter(cliente.transporte_http)
+    escolhido, das = curriculo.resolver(c, "eletrica telecom", [7])
+
+    assert escolhido.codigo == "3032/3160"
+    assert das, "a grade do 7º de Telecom veio vazia"

@@ -27,6 +27,7 @@ from __future__ import annotations
 import re
 
 from . import requisitos as _recorte
+from . import curriculo as _curriculo
 from . import turmas as _turmas
 from .erros import ErroJupiter, RespostaInvalida
 
@@ -297,9 +298,14 @@ def agrupar_curriculos(curriculos: list[dict]) -> list[tuple[tuple, list[dict]]]
 # requisição à USP (Invariante 5), e está dito no erro, não aplicado calado.
 MAX_SIGLAS_TURMAS = 12
 
+# Pelo curso, o teto é outro: 7º + 8º de uma ênfase da Elétrica somam de 13 a
+# 27 disciplinas (medido em 01/12), e as 15 de Telecom saíram em 2,8 s. Quem
+# passa disso pediu semestres demais, e o erro diz quantas eram.
+MAX_SIGLAS_CURRICULO = 30
+
 _SEM_OFERECIMENTO = (
-    "O JupiterWeb diz que não há turma publicada agora para {siglas}. A página "
-    "só mostra o período em aberto, então as causas possíveis são: a disciplina "
+    "Sem turma publicada agora: a página do JupiterWeb só mostra o período em "
+    "aberto, então as causas possíveis são: a disciplina "
     "é dada no outro semestre, não foi oferecida neste, ou a sigla não existe — "
     "a página dá a mesma resposta para as três. NÃO conclua que a disciplina "
     "acabou; a ferramenta disciplina confirma se a sigla existe."
@@ -310,6 +316,14 @@ AVISO_TURMAS = (
     "1 hora. A reserva entre parênteses diz para que curso ou unidade é a vaga: "
     "esta ferramenta não sabe o seu curso, nem o que você já cursou — o Jupiter "
     "com login sabe, e ela não acessa."
+)
+
+
+AVISO_GRADE = (
+    "A lista vem da grade do currículo: é tudo o que ele prevê para esses "
+    "semestres, inclusive o que você já cursou, e semestre ideal não é o "
+    "semestre em que a disciplina é dada — as de semestre par costumam não ter "
+    "turma no 1º semestre letivo."
 )
 
 
@@ -340,23 +354,70 @@ def _turma_em_dict(t) -> dict:
     }
 
 
-def turmas(siglas, *, cliente) -> dict:
+def _semestres_validos(semestres) -> list[int]:
+    try:
+        lista = sorted({int(s) for s in semestres or ()})
+    except (TypeError, ValueError):
+        raise ErroJupiter("semestres são números de 1 a 12, como [7, 8].") from None
+    if not lista or any(s < 1 or s > 12 for s in lista):
+        raise ErroJupiter("semestres são números de 1 a 12, como [7, 8].")
+    return lista
+
+
+def turmas(siglas=None, *, cliente, curso: str = "", semestres=None) -> dict:
     """As turmas publicadas de cada sigla: horário, professor, vagas.
+
+    Duas entradas, e uma só por chamada: as siglas, ou o curso e os semestres
+    ideais — aí as siglas saem da grade do currículo (`curriculo.resolver`).
 
     Uma sigla que falha não derruba as outras: a falha sai na linha dela, com
     a mensagem legível (Invariante 6). Se TODAS falharem, o primeiro erro sobe
     — uma resposta só de erros pareceria resposta.
     """
-    if isinstance(siglas, str):
-        siglas = re.split(r"[,;\s]+", siglas)
-    pedidas = list(dict.fromkeys(normalizar_sigla(s) for s in siglas if str(s).strip()))
-    if not pedidas:
-        raise ErroJupiter("nenhuma sigla pedida. Passe ao menos uma, como PTC3313.")
-    if len(pedidas) > MAX_SIGLAS_TURMAS:
-        raise ErroJupiter(
-            f"{len(pedidas)} siglas numa chamada; o teto é {MAX_SIGLAS_TURMAS}, "
-            "porque cada uma é uma requisição à USP. Divida em duas chamadas."
-        )
+    contexto: dict[str, dict] = {}
+    curriculo_usado = None
+    if curso and str(curso).strip():
+        if siglas:
+            raise ErroJupiter(
+                "passe as siglas OU o curso com os semestres, não os dois: com os "
+                "dois, não dá para saber qual lista você quis."
+            )
+        lista = _semestres_validos(semestres)
+        curriculo_usado, da_grade = _curriculo.resolver(cliente, str(curso), lista)
+        if len(da_grade) > MAX_SIGLAS_CURRICULO:
+            raise ErroJupiter(
+                f"o {', '.join(f'{s}º' for s in lista)} semestre de "
+                f"{curriculo_usado.codigo} tem {len(da_grade)} disciplinas; o teto "
+                f"é {MAX_SIGLAS_CURRICULO} por chamada. Peça menos semestres."
+            )
+        pedidas = [d.sigla for d in da_grade]
+        contexto = {
+            d.sigla: {"semestre": d.semestre,
+                      "tipo_na_grade": _curriculo.TIPOS_POR_EXTENSO.get(d.tipo, d.tipo),
+                      "nome": d.nome}
+            for d in da_grade
+        }
+    else:
+        if semestres:
+            raise ErroJupiter(
+                "semestres só valem junto com curso (por exemplo curso='elétrica "
+                "telecom', semestres=[7, 8]); com siglas, eles não filtram nada."
+            )
+        if siglas is None:
+            siglas = []
+        if isinstance(siglas, str):
+            siglas = re.split(r"[,;\s]+", siglas)
+        pedidas = list(dict.fromkeys(normalizar_sigla(s) for s in siglas if str(s).strip()))
+        if not pedidas:
+            raise ErroJupiter(
+                "nenhuma sigla pedida. Passe ao menos uma, como PTC3313, ou o curso "
+                "com os semestres."
+            )
+        if len(pedidas) > MAX_SIGLAS_TURMAS:
+            raise ErroJupiter(
+                f"{len(pedidas)} siglas numa chamada; o teto é {MAX_SIGLAS_TURMAS}, "
+                "porque cada uma é uma requisição à USP. Divida em duas chamadas."
+            )
 
     disciplinas: list[dict] = []
     erros: list[ErroJupiter] = []
@@ -366,16 +427,21 @@ def turmas(siglas, *, cliente) -> dict:
             try:
                 oferta = _turmas.recortar(bruto)
             except _turmas.SemOferecimento:
-                disciplinas.append({"sigla": sigla, "situacao": "sem_oferecimento"})
+                disciplinas.append({"sigla": sigla, "situacao": "sem_oferecimento",
+                                    **contexto.get(sigla, {})})
                 continue
             except ValueError as exc:
                 raise RespostaInvalida(f"{exc} Sigla {sigla}.") from exc
         except ErroJupiter as exc:
             erros.append(exc)
-            disciplinas.append({"sigla": sigla, "situacao": "erro", "erro": str(exc)})
+            disciplinas.append({"sigla": sigla, "situacao": "erro", "erro": str(exc),
+                                **contexto.get(sigla, {})})
             continue
         disciplinas.append({
-            "sigla": oferta.sigla or sigla,
+            **contexto.get(sigla, {}),
+            # A sigla PEDIDA, não a da página: é por ela que o contexto da
+            # grade (semestre, tipo) foi indexado.
+            "sigla": sigla,
             "nome": oferta.nome,
             "situacao": "com_turma",
             "turmas": [_turma_em_dict(t) for t in oferta.turmas],
@@ -387,7 +453,12 @@ def turmas(siglas, *, cliente) -> dict:
     avisos = []
     sem = [d["sigla"] for d in disciplinas if d["situacao"] == "sem_oferecimento"]
     if sem:
-        avisos.append(_SEM_OFERECIMENTO.format(siglas=", ".join(sem)))
+        avisos.append(_SEM_OFERECIMENTO)
     if any(d["situacao"] == "com_turma" for d in disciplinas):
         avisos.append(AVISO_TURMAS)
-    return {"disciplinas": disciplinas, "avisos": avisos}
+    resultado = {"disciplinas": disciplinas, "avisos": avisos}
+    if curriculo_usado is not None:
+        resultado["curriculo"] = curriculo_usado.rotulo
+        resultado["semestres"] = _semestres_validos(semestres)
+        avisos.insert(0, AVISO_GRADE)
+    return resultado

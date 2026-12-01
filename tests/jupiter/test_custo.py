@@ -135,8 +135,9 @@ MEDIDO_MODULOS = {
     "nome": ({"disciplina": "aprendizado de maquina"}, 389),
     "parecida": ({"disciplina": "PM3508"}, 258),
 }
-# 4066 até 30/11/2026; a ferramenta turmas somou 1.127 B de descrição e schema.
-MEDIDO_ESTATICO_JUPITER = 5193
+# 4066 até 30/11/2026; a ferramenta turmas somou 1.127 B (5193), e a entrada
+# por curso e semestres de 01/12 mais 570 B.
+MEDIDO_ESTATICO_JUPITER = 5763
 
 
 @pytest.fixture(scope="module")

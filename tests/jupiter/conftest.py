@@ -209,3 +209,15 @@ class GetPorTipo:
         self.urls.append(url)
         tipo = re.search(r"[?&]tipo=([A-Z])", url).group(1)
         return self.status, self._por_tipo[tipo]
+
+
+# --- O cliente do processo (01/12/2026) --------------------------------------
+# O servidor guarda UM cliente por processo, para o cache dele valer entre
+# perguntas. Na suíte isso vira estado vazando entre testes: um teste que troca
+# `server.transporte_http` receberia o cliente montado por um teste anterior,
+# com o transporte velho. Cada teste começa sem cliente montado.
+@pytest.fixture(autouse=True)
+def _sem_cliente_do_processo(monkeypatch):
+    from usp_mcp.jupiter import server
+
+    monkeypatch.setattr(server, "_CLIENTE", None)

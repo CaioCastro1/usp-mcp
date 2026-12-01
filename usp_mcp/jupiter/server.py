@@ -22,8 +22,11 @@ from __future__ import annotations
 from ..anotacoes import SO_LEITURA, para_o_sdk
 from .cliente import ClienteJupiter, transporte_http
 from .erros import ErroJupiter
+import threading
+
 from .ferramentas import (
-    MAX_SIGLAS_TURMAS, agrupar_curriculos, disciplina, requisitos, resolver_secoes, turmas,
+    MAX_SIGLAS_CURRICULO, MAX_SIGLAS_TURMAS, agrupar_curriculos, disciplina, requisitos,
+    resolver_secoes, turmas,
 )
 from . import modulos as _modulos
 from .indice import CacheDoIndice, montar_indice
@@ -34,10 +37,25 @@ _NOME_MODULOS = "modulos"
 _NOME_TURMAS = "turmas"
 _NOMES = (_NOME_FERRAMENTA, _NOME_REQUISITOS, _NOME_MODULOS, _NOME_TURMAS)
 
-# O índice dos módulos vive o processo inteiro (7 dias de validade). As outras
-# duas ferramentas montam cliente novo por chamada; esta não pode, porque o
-# índice custa 102 requisições.
+# O índice dos módulos vive o processo inteiro (7 dias de validade), porque
+# custa 102 requisições.
 _CACHE_MODULOS = CacheDoIndice()
+
+# Um cliente por PROCESSO para as outras três (§9, 01/12/2026). Até ali cada
+# chamada montava o seu, e o cache dele morria com a chamada: o TTL de semestre
+# da ficha e o de uma hora das turmas existiam no código e não valiam entre duas
+# perguntas. A turma por curso piorava isso — duas listas de cursos e uma grade
+# a cada pergunta. O cliente já serializa as requisições com uma trava própria.
+_CLIENTE: ClienteJupiter | None = None
+_TRAVA_CLIENTE = threading.Lock()
+
+
+def _cliente_do_processo() -> ClienteJupiter:
+    global _CLIENTE
+    with _TRAVA_CLIENTE:
+        if _CLIENTE is None:
+            _CLIENTE = ClienteJupiter(transporte_http)
+        return _CLIENTE
 
 
 def listar_ferramentas() -> list[dict]:
@@ -197,9 +215,11 @@ def listar_ferramentas() -> list[dict]:
                 "unidade. Use para montar a grade da matrícula: 'quero as "
                 "tardes livres', 'essas duas batem horário?', 'qual turma de "
                 "MAT2453 é de manhã', 'ainda tem vaga de optativa em PSI3541'. "
-                f"Aceita até {MAX_SIGLAS_TURMAS} siglas numa chamada — peça "
-                "todas as candidatas juntas. Mostra só o período que o Jupiter "
-                "publica agora. NÃO sabe seu curso, o que você já cursou, nem "
+                f"Duas entradas: até {MAX_SIGLAS_TURMAS} `siglas`, ou `curso` "
+                "(curso e ênfase da Poli, como 'elétrica telecom', ou o código "
+                "3032/3160) com `semestres` ideais ([7, 8] é o 4º ano) — aí as "
+                "disciplinas saem da grade do currículo. Mostra só o período que "
+                "o Jupiter publica agora. NÃO sabe o que você já cursou nem "
                 "matricula: isso é o Jupiter com login, que ela não acessa."
             ),
             "inputSchema": {
@@ -208,15 +228,31 @@ def listar_ferramentas() -> list[dict]:
                     "siglas": {
                         "type": "array",
                         "items": {"type": "string"},
-                        "minItems": 1,
                         "maxItems": MAX_SIGLAS_TURMAS,
                         "description": (
                             "Siglas das disciplinas, como PTC3313 ou 4323201. "
-                            "Espaço e caixa não importam."
+                            "Espaço e caixa não importam. Não use junto com curso."
+                        ),
+                    },
+                    "curso": {
+                        "type": "string",
+                        "description": (
+                            "Curso e ênfase (ou módulo) da Poli, como 'elétrica "
+                            "telecom', 'mecânica' ou o código 3032/3160. Exige "
+                            "semestres. Se casar com mais de um currículo, a "
+                            "resposta lista os candidatos."
+                        ),
+                    },
+                    "semestres": {
+                        "type": "array",
+                        "items": {"type": "integer", "minimum": 1, "maximum": 12},
+                        "minItems": 1,
+                        "description": (
+                            "Semestres ideais da grade, junto com curso: [7, 8] é o "
+                            f"4º ano. Até {MAX_SIGLAS_CURRICULO} disciplinas no total."
                         ),
                     },
                 },
-                "required": ["siglas"],
                 "additionalProperties": False,
             },
             # Página pública de consulta: ler a turma não inscreve ninguém nela.
@@ -395,24 +431,46 @@ def formatar_turmas(resultado: dict) -> str:
     decide "tarde livre" e "bate horário"; vagas e observação vêm embaixo.
     """
     linhas: list[str] = []
+    if resultado.get("curriculo"):
+        sems = ", ".join(f"{s}º" for s in resultado["semestres"])
+        linhas.append(
+            f"Currículo {resultado['curriculo']} · {sems} semestre ideal · "
+            f"{len(resultado['disciplinas'])} disciplinas na grade"
+        )
+    sem_turma = [d for d in resultado["disciplinas"] if d["situacao"] == "sem_oferecimento"]
     for d in resultado["disciplinas"]:
+        if d["situacao"] == "sem_oferecimento":
+            continue
         if linhas:
             linhas.append("")
-        if d["situacao"] == "sem_oferecimento":
-            linhas.append(f"{d['sigla']} — nenhuma turma publicada agora (ver aviso).")
-            continue
         if d["situacao"] == "erro":
             linhas.append(f"{d['sigla']} — não consegui ler: {d['erro']}")
             continue
         ts = d["turmas"]
         periodos = {(t["inicio"], t["fim"]) for t in ts}
-        cabeca = f"{d['sigla']} — {d['nome']} · {len(ts)} turma{'s' if len(ts) != 1 else ''}"
+        cabeca = f"{d['sigla']} — {d['nome']}"
+        if d.get("semestre"):
+            cabeca += f" ({d['semestre']}º sem., {d['tipo_na_grade']})"
+        cabeca += f" · {len(ts)} turma{'s' if len(ts) != 1 else ''}"
         if len(periodos) == 1:
             ini, fim = periodos.pop()
             cabeca += f" · {ini} a {fim}"
         linhas.append(cabeca)
         for t in ts:
             linhas.extend(_bloco_da_turma(t, com_datas=len({(x["inicio"], x["fim"]) for x in ts}) > 1))
+
+    # As sem turma numa linha só: em 7º + 8º, metade da grade costuma cair aqui,
+    # e um bloco por disciplina repetiria "nenhuma turma" quinze vezes.
+    if sem_turma:
+        if linhas:
+            linhas.append("")
+        itens = []
+        for d in sem_turma:
+            if d.get("semestre"):
+                itens.append(f"{d['sigla']} {d['nome']} ({d['semestre']}º, {d['tipo_na_grade']})")
+            else:
+                itens.append(d["sigla"])
+        linhas.append("Sem turma publicada agora (ver aviso): " + "; ".join(itens))
 
     for aviso in resultado.get("avisos") or ():
         linhas.append(f"\n⚠ {aviso}")
@@ -451,13 +509,16 @@ def chamar_ferramenta(nome: str, argumentos: dict, *, cliente=None) -> str:
     if cliente is None:
         # Nenhuma credencial é montada aqui, e não há env de segredo a ler:
         # o bean é público e stateless (§4.4 do recon, verificado).
-        cliente = ClienteJupiter(transporte_http)
+        cliente = _cliente_do_processo()
 
     if nome == _NOME_REQUISITOS:
         return formatar_requisitos(requisitos(argumentos["sigla"], cliente=cliente))
 
     if nome == _NOME_TURMAS:
-        return formatar_turmas(turmas(argumentos["siglas"], cliente=cliente))
+        return formatar_turmas(turmas(
+            argumentos.get("siglas"), cliente=cliente,
+            curso=argumentos.get("curso") or "", semestres=argumentos.get("semestres"),
+        ))
 
     idiomas = ("pt", "en") if argumentos.get("ingles") else ("pt",)
     return formatar(
@@ -546,9 +607,11 @@ def main() -> None:
         except ErroJupiter as exc:
             raise ToolError(str(exc)) from exc
 
-    def _turmas_mcp(siglas) -> str:
+    def _turmas_mcp(siglas=None, curso="", semestres=None) -> str:
         try:
-            return chamar_ferramenta(_NOME_TURMAS, {"siglas": siglas})
+            return chamar_ferramenta(
+                _NOME_TURMAS, {"siglas": siglas, "curso": curso, "semestres": semestres}
+            )
         except ErroJupiter as exc:
             raise ToolError(str(exc)) from exc
 
@@ -568,7 +631,8 @@ def main() -> None:
     anotar(_requisitos, por_nome[_NOME_REQUISITOS]["inputSchema"], {"sigla": str})
     anotar(_modulos_mcp, por_nome[_NOME_MODULOS]["inputSchema"],
            {"busca": str, "disciplina": str})
-    anotar(_turmas_mcp, por_nome[_NOME_TURMAS]["inputSchema"], {"siglas": list[str]})
+    anotar(_turmas_mcp, por_nome[_NOME_TURMAS]["inputSchema"],
+           {"siglas": list[str] | None, "curso": str, "semestres": list[int] | None})
 
     for descritor, funcao in (
         (por_nome[_NOME_FERRAMENTA], _disciplina),

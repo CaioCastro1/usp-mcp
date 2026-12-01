@@ -4985,3 +4985,53 @@ sai lá.
 monta a lista de disciplinas de um semestre ideal: isso é `pubGradeCurricular`, já na
 allowlist, sem ferramenta própria. Canário: T129 em `tests/jupiter/test_live.py`
 (MAT2453, oferecida nos dois semestres), verde em 30/11.
+
+### 01/12/2026 — turmas pelo curso e pelo semestre, com o currículo escolhido pelo dado
+
+Pergunta do dono, um dia depois da ferramenta `turmas`: "dá para filtrar por curso e
+ano, cruzando com as disciplinas?". Fecha o que a entrada de 30/11 deixou em aberto.
+
+**O que foi medido (01/12, dado público, sem credencial).**
+
+- A grade de cada ênfase do 3032 (`pubGradeCurricular`, `tipo=V`) traz só a parte da
+  ênfase: 7º ao 10º, mais uma ou outra disciplina solta no 1º, 2º ou 4º. O 1º ao 6º estão
+  no 3032/0. 7º + 8º somam 13 (Computação), 15 (Telecom), 18 (Eletrônica), 24
+  (Automação) e 27 (Energia).
+- "Elétrica Telecom" casa com seis currículos de **três gerações**: 3033/3160 (o de
+  ingresso, cuja grade só vai até o 6º — a parte da ênfase ainda não foi publicada),
+  3031/160 (grade vazia), 3032/3160 (7º ao 10º) e três módulos do 3032.
+- Em Telecom, as 7 disciplinas do 7º têm turma em 2027/1 e as 7 do 8º não têm nenhuma:
+  semestre ideal par cai no segundo semestre letivo. As 15 páginas de turma saíram em
+  2,8 s.
+
+**Decisões.**
+
+- A `turmas` ganha uma segunda entrada: `curso` (texto, com o mesmo casamento da
+  `modulos`, ou o código) e `semestres`. As siglas saem da grade; uma entrada só por
+  chamada, e a mistura é recusada com mensagem.
+- **O currículo é escolhido pelo dado, não por palpite.** Até 10 candidatos, a grade de
+  cada um é lida e fica quem tem disciplina nos semestres pedidos. Sobrou um: responde.
+  Sobraram vários: lista os candidatos com a contagem. Nenhum: diz que semestres cada um
+  publica. Mais de 10 candidatos ("elétrica" casa com 35): pede para refinar sem ler
+  grade nenhuma (Invariante 5). O teto era 6, e "elétrica computação" casa com 7, porque
+  a ênfase de Eletrônica se chama "Sistemas Computacionais".
+- **Não usa o índice da `modulos`.** Ele lê ficha e grade de 47 módulos (~102
+  requisições); aqui basta a lista de cursos e as grades dos candidatos.
+- Teto de 30 disciplinas no modo curso (o de siglas segue 12). A saída marca o semestre
+  e o tipo na grade de cada disciplina, e junta as sem turma numa linha só.
+- **Um cliente por processo** no servidor do Jupiter. Até aqui cada chamada montava o
+  seu, e os TTLs de semestre e de uma hora não valiam entre duas perguntas — a entrada de
+  30/11 afirmava um cache de uma hora que, na prática, durava uma chamada. Registrado e
+  fechado no BACKLOG.
+
+**Custo.** `tools/list` do Jupiter: 5.193 → 5.763 B. Fixture nova
+`dwr-grades-eletrica-telecom.json` (seis envelopes, 41 kB).
+
+**Descartado.** Filtrar turma pela reserva de vaga ("EP - Engenharia Elétrica - EC3
+(Telecomunicações)"): texto livre, escrito de um jeito por turma; ela continua na saída
+e é o que mostra, por exemplo, qual das quatro turmas de PRO3811 é a de Telecom. Escolher
+o currículo de ingresso (3033) por ser o atual: para o 4º ano ele não tem grade, e a
+resposta seria vazia com cara de certa.
+
+**Em aberto.** Nada aqui sabe o que a pessoa já cursou. Canário: T130 em
+`tests/jupiter/test_live.py`, verde em 01/12.
