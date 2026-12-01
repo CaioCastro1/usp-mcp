@@ -683,10 +683,15 @@ def _auto_verificar() -> int:  # pragma: no cover — utilitário de linha de co
     def _sonda_modulos(busca: str = "", disciplina: str = "") -> str:
         return ""
 
+    @servidor.tool(name="turmas", description="verificação")
+    def _sonda_turmas(siglas: list[str] | None = None, curso: str = "",
+                      semestres: list[int] | None = None) -> str:
+        return ""
+
     # Uma sonda por ferramenta declarada, nunca só a [0]: foi esse índice que
     # deixou a segunda ferramenta declarada e não anunciada em 14/09.
     sondas = {"disciplina": _sonda_disciplina, "requisitos": _sonda_requisitos,
-              "modulos": _sonda_modulos}
+              "modulos": _sonda_modulos, "turmas": _sonda_turmas}
     tudo_ok = True
     for ferramenta in listar_ferramentas():
         declarados = set(ferramenta["inputSchema"]["properties"])
