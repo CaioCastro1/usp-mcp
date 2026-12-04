@@ -121,8 +121,10 @@ def _texto(trecho: str) -> str:
 def ler_lista(bruto: bytes) -> list[Linha]:
     """Toda linha com link de grade, na ordem da página, marcada se é módulo.
 
-    O nome é a penúltima célula nas duas listas: `N` tem [link, nome, período]
-    e `V` tem [link, curso, nome, período].
+    O nome é a penúltima célula em toda lista: a `N` da Poli tem [código, nome,
+    período], a `V` tem [código, curso, nome, período], e a `N` do IME tem só
+    [nome, período] (medido em 03/12/2026: com o mínimo em três células, a
+    lista de ingresso do IME voltava com zero cursos e sem erro).
     """
     pagina = _COMENTARIO.sub("", bruto.decode("iso-8859-1"))
     linhas: list[Linha] = []
@@ -138,7 +140,7 @@ def ler_lista(bruto: bytes) -> list[Linha]:
                 secao = "curso"
             continue
         celulas = [_texto(c) for c in _CELULA.findall(bloco)]
-        if len(celulas) < 3:
+        if len(celulas) < 2:
             continue
         nome = celulas[-2]
         codcur, codhab, tipo = link.groups()

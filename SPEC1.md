@@ -5035,3 +5035,52 @@ resposta seria vazia com cara de certa.
 
 **Em aberto.** Nada aqui sabe o que a pessoa já cursou. Canário: T130 em
 `tests/jupiter/test_live.py`, verde em 01/12.
+
+### 03/12/2026 — `turmas` por unidade: o atalho por curso deixa de ser só da Poli
+
+**A pergunta que trouxe isto.** "O conector serve outros cursos também?" `disciplina`,
+`requisitos` e `turmas` por sigla já serviam qualquer unidade (unidade 0 na consulta, e
+siglas de MAC, PRO, PMI e PTR responderam). Só o atalho `curso` + `semestres` lia a lista
+de cursos da Poli, com `codcg` fixo em `"3"`.
+
+**Medido em 03/12 (EP 3, IME 45, ICMC 55).**
+
+- O `codclg` do `pubListarColegiado` é o `codcg` de `jupCursoLista`: as páginas de 45 e 55
+  devolvem links de grade com o mesmo código. A lista tem 47 unidades, a mesma conta da
+  varredura de 26/10.
+- **A lista de ingresso (`N`) do IME tem linhas de duas células** — [nome, período] —, e a
+  da Poli tem três — [código, nome, período]. O leitor exigia três: devolvia **zero**
+  cursos e sem erro, e a ferramenta responderia que nenhum currículo casou. O mínimo é
+  duas desde esta entrada (T-TU2). A `V` do IME tem quatro, como a da Poli.
+- A grade do IME tem as mesmas chaves (`coddis`, `numsemidl`, `tipobg`, `creaul`,
+  `cretrb`) e os mesmos três valores de `tipobg` (O, L, C).
+- **Mas a grade de uma unidade que põe a optativa num semestre ideal estoura o teto.** O
+  Bacharelado em Ciência da Computação (45052/0) tem 222 disciplinas, 185 delas optativas
+  eletivas, todas com semestre ideal de 1 a 8: o 7º semestre sozinho tem **42** (40
+  eletivas) e 7º + 8º somam 68. O teto de 30 recusa e diz o número, sem ler turma nenhuma;
+  no 1º ao 3º e no 8º semestre cabe (8, 12, 20 e 26).
+- ICMC, "computação", 7º semestre: casou com 2 currículos que têm disciplina nele, e a
+  resposta listou os dois — o desempate pelo dado continua valendo fora da Poli.
+
+**Decisão (etapa A).**
+
+- `turmas` ganha `unidade` (texto; sigla, código ou pedaço do nome). Vazio é a Poli, **sem**
+  consultar a lista de unidades: nenhuma chamada existente muda nem custa requisição.
+  `unidade="listar"` devolve o universo (sigla, código, nome). `unidade` sem `curso` é
+  recusada com o caminho para `listar`.
+- `cliente.obter_lista_cursos(codcg, tipo)` valida forma (1 a 3 dígitos) **e** pertencimento
+  à lista de unidades antes de a URL existir; o cache passa a ser por (unidade, tipo).
+  `obter_lista_cursos_poli` continua, sem a consulta, para a `modulos`. Nenhuma consulta DWR
+  entrou na allowlist: `pubListarColegiado` já estava.
+- A mensagem de curso que não casa diz a unidade lida; quando a unidade foi dita, lista os
+  currículos dela (até 20).
+
+**Descartado ou adiado.** Etapa B (índice das 47 unidades, ~94 requisições na primeira
+pergunta, e busca pelo nome em toda a USP): fica para depois de ver a A em uso. Modo
+"liste os currículos desta unidade": o erro de curso que não casa já os traz. `modulos` por
+unidade: só a Poli tem módulo (§9, 26/10).
+
+**Em aberto.** O teto de 30 numa grade de optativas do IME. Hipóteses, sem dado de uso
+ainda: um filtro por tipo (de pouco valor no 7º, que não tem obrigatória), um teto maior
+(42 requisições numa chamada pesa no Invariante 5) ou pedir um semestre por vez. Canário:
+T131 em `tests/jupiter/test_live.py`.

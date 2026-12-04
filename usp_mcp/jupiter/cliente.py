@@ -366,32 +366,68 @@ class ClienteJupiter:
             ),
         )
 
+    def _lista_de_cursos(self, codcg: str, tipo: str, de_quem: str, nao_leia: str) -> bytes:
+        """A página `jupCursoLista` de uma unidade. `codcg` e `tipo` entram na
+        URL: quem chama garante os dois antes (ver os dois métodos abaixo)."""
+        return self._pagina(
+            caminho="jupCursoLista",
+            url=f"{URL_PAGINA}/jupCursoLista?codcg={codcg}&tipo={tipo}",
+            chave=("pagina", "jupCursoLista", codcg, tipo),
+            e_a_certa=_e_a_lista_de_cursos,
+            erro_status=(
+                "o JupiterWeb respondeu HTTP {status} para a lista de cursos "
+                + de_quem + ". A página de erro dele não vem com 200, então isto é falha."
+            ),
+            erro_forma=(
+                "o JupiterWeb respondeu HTTP 200, mas o que veio não é a lista de "
+                f"cursos {de_quem}: não há nela nenhum link de grade curricular. É o "
+                "que acontece com página de manutenção e tela de login. NÃO leia "
+                f"isto como '{nao_leia}' — nada foi lido."
+            ),
+        )
+
+    @staticmethod
+    def _validar_tipo_da_lista(tipo: str) -> None:
+        if tipo not in ("N", "V"):
+            raise ConsultaNegada(
+                f"tipo {tipo!r} não é um dos dois da lista de cursos ('N' ou 'V')."
+            )
+
     def obter_lista_cursos_poli(self, tipo: str) -> bytes:
         """A lista de cursos da Poli: `N` (ingresso, e a seção de percursos) ou
         `V` ("Cursos e Habilitações Anteriores", onde estão os 47 módulos).
 
         `tipo` entra na URL, então é validado contra os dois valores antes de
-        qualquer coisa: um valor livre aqui é parâmetro de URL arbitrário.
+        qualquer coisa: um valor livre aqui é parâmetro de URL arbitrário. O
+        código da unidade é a constante da Poli, sem consultar a lista de
+        unidades: `modulos` monta o índice por aqui e não paga requisição a mais.
         """
-        if tipo not in ("N", "V"):
+        self._validar_tipo_da_lista(tipo)
+        return self._lista_de_cursos(
+            CODCG_POLI, tipo, "da Poli", "a Poli não tem módulo"
+        )
+
+    def obter_lista_cursos(self, codcg: str, tipo: str) -> bytes:
+        """A lista de cursos de qualquer unidade: `N` (ingresso) ou `V` (anteriores).
+
+        O código da unidade entra na URL, então só entra se for o código de uma
+        unidade: forma (1 a 3 dígitos) e pertencimento à lista das 47, que é a
+        do `pubListarColegiado`, já na allowlist e com cache. Um valor livre ali
+        seria parâmetro de URL arbitrário. O `codclg` do colegiado é o `codcg`
+        da página: medido em 03/12/2026 para EP (3), IME (45) e ICMC (55).
+        """
+        self._validar_tipo_da_lista(tipo)
+        codcg = str(codcg)
+        if not re.fullmatch(r"\d{1,3}", codcg):
             raise ConsultaNegada(
-                f"tipo {tipo!r} não é um dos dois da lista de cursos ('N' ou 'V')."
+                f"código de unidade {codcg!r} não é um número de 1 a 3 dígitos."
             )
-        return self._pagina(
-            caminho="jupCursoLista",
-            url=f"{URL_PAGINA}/jupCursoLista?codcg={CODCG_POLI}&tipo={tipo}",
-            chave=("pagina", "jupCursoLista", tipo),
-            e_a_certa=_e_a_lista_de_cursos,
-            erro_status=(
-                "o JupiterWeb respondeu HTTP {status} para a lista de cursos da "
-                "Poli. A página de erro dele não vem com 200, então isto é falha."
-            ),
-            erro_forma=(
-                "o JupiterWeb respondeu HTTP 200, mas o que veio não é a lista de "
-                "cursos da Poli: não há nela nenhum link de grade curricular. É o "
-                "que acontece com página de manutenção e tela de login. NÃO leia "
-                "isto como 'a Poli não tem módulo' — nada foi lido."
-            ),
+        if codcg not in {str(u["codclg"]) for u in self.listar_colegiados()}:
+            raise ConsultaNegada(
+                f"{codcg!r} não é o código de nenhuma das unidades da USP."
+            )
+        return self._lista_de_cursos(
+            codcg, tipo, f"da unidade {codcg}", "a unidade não tem curso"
         )
 
     def grade_curricular(self, codcur: str, codhab: str, tipo: str) -> list:

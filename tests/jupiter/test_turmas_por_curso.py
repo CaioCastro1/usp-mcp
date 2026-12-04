@@ -113,7 +113,7 @@ def test_tc6_codigo_exato_le_uma_grade_so():
 
 def test_tc7_nada_casa_e_erro_legivel():
     c, _, _ = _montar()
-    with pytest.raises(ErroJupiter, match="nenhum currículo da Poli casou"):
+    with pytest.raises(ErroJupiter, match="nenhum currículo de EP casou"):
         curriculo.resolver(c, "astronautica", [7])
 
 
@@ -160,7 +160,7 @@ def test_tc10_teto_do_modo_curso_diz_quantas_eram(monkeypatch):
 def test_tc11_o_schema_anuncia_as_duas_entradas():
     descritor = {f["name"]: f for f in server.listar_ferramentas()}["turmas"]
     props = descritor["inputSchema"]["properties"]
-    assert set(props) == {"siglas", "curso", "semestres"}
+    assert set(props) == {"siglas", "curso", "semestres", "unidade"}
     assert "required" not in descritor["inputSchema"]
     assert "4º ano" in descritor["description"]
 

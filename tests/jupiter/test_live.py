@@ -171,3 +171,20 @@ def test_t130_eletrica_telecom_no_7o_semestre_ainda_resolve_para_um_curriculo():
 
     assert escolhido.codigo == "3032/3160"
     assert das, "a grade do 7º de Telecom veio vazia"
+
+
+def test_t131_o_ime_resolve_pelo_curso_e_a_lista_de_unidades_ainda_tem_47():
+    """A etapa A de 03/12: `unidade` troca a lista de cursos lida. Medido: 47
+    unidades; IME é a 45 e o Bacharelado em Ciência da Computação (45052/0) tem
+    8 disciplinas no 1º semestre. Se a lista de ingresso do IME voltar a duas
+    células diferentes, ou o código deixar de bater, esta é a que cai."""
+    from usp_mcp.jupiter import curriculo
+
+    c = cliente.ClienteJupiter(cliente.transporte_http)
+    todas = curriculo.unidades(c)
+    assert len(todas) == 47
+    assert curriculo.achar_unidade(todas, "IME").codigo == "45"
+
+    escolhido, das = curriculo.resolver(c, "45052/0", [1], unidade="IME")
+    assert escolhido.codigo == "45052/0"
+    assert len(das) == 8, f"o 1º semestre do 45052/0 tinha 8 em 03/12 e veio com {len(das)}"

@@ -18,6 +18,13 @@ ou 4º —, e o 1º ao 6º estão no 3032/0 (Ciclo Básico). 7º + 8º somam de 
 turma em 2027/1 e as 7 do 8º não têm nenhuma: semestre ideal par cai no
 segundo semestre letivo.
 
+**A unidade (etapa A, 03/12/2026).** A lista de cursos que a resolução lê é a de
+UMA unidade: a Poli por padrão, sem consultar nada a mais, ou a que a pessoa
+nomeia (`unidade="IME"`). O universo vem do `pubListarColegiado` (47 unidades,
+já na allowlist) e o código da unidade só vai para a URL se estiver nele. Busca
+em todas as unidades de uma vez (etapa B) custaria ~94 requisições na primeira
+pergunta e não está aqui.
+
 **Ambiguidade vira candidato, nunca escolha.** "Elétrica Telecom" casa com o
 3032/3160 (Ciclo Básico) e com o 3031/160 (Grande Área), duas gerações de
 currículo com o mesmo nome de ênfase. O Jupiter público não diz em qual a
@@ -25,14 +32,15 @@ pessoa está, e escolher por ela seria inventar o currículo.
 """
 from __future__ import annotations
 
+import re
 from dataclasses import dataclass
 
 from .erros import ErroJupiter
 from .indice import cursos_base, ler_lista
-from .modulos import _CODIGO, casa
+from .modulos import _CODIGO, casa, normalizar
 
-__all__ = ["Curriculo", "DaGrade", "curriculos", "achar", "disciplinas_dos_semestres", "resolver",
-           "TIPOS_POR_EXTENSO"]
+__all__ = ["Curriculo", "DaGrade", "Unidade", "curriculos", "achar", "unidades",
+           "achar_unidade", "disciplinas_dos_semestres", "resolver", "TIPOS_POR_EXTENSO"]
 
 TIPOS_POR_EXTENSO = {"O": "obrigatória", "C": "optativa eletiva", "L": "optativa livre"}
 
@@ -67,14 +75,82 @@ class DaGrade:
     tipo: str
 
 
-def curriculos(cliente) -> list[Curriculo]:
-    """Todo currículo com grade nas duas listas da Poli, sem repetir par.
+@dataclass(frozen=True)
+class Unidade:
+    """Uma unidade da USP, como o colegiado a publica: "Instituto de ... - ( IME )"."""
+
+    codigo: str
+    sigla: str
+    nome: str
+
+    @property
+    def rotulo(self) -> str:
+        return self.sigla or self.codigo
+
+
+_NOME_E_SIGLA = re.compile(r"^(.*?)\s*-\s*\(\s*(.+?)\s*\)\s*$")
+
+# A unidade que vale quando a pessoa não diz nenhuma. Não é consultada na lista:
+# `modulos` e o caminho de sempre pedem a Poli sem pagar a consulta de unidades.
+SIGLA_PADRAO = "EP"
+
+
+def unidades(cliente) -> list[Unidade]:
+    """As unidades da USP, na ordem do colegiado, com sigla e nome separados."""
+    saida: list[Unidade] = []
+    for c in cliente.listar_colegiados():
+        bruto = str(c.get("nomclg") or "").strip()
+        achou = _NOME_E_SIGLA.match(bruto)
+        nome, sigla = (achou.group(1), achou.group(2)) if achou else (bruto, "")
+        saida.append(Unidade(str(c["codclg"]), sigla, nome))
+    return saida
+
+
+def _linha_da_unidade(u: Unidade, largura: int) -> str:
+    return f"  {u.sigla or '-':<{largura}} {u.codigo:>3}  {u.nome}"
+
+
+def linhas_das_unidades(todas: list[Unidade]) -> list[str]:
+    largura = max((len(u.sigla or "-") for u in todas), default=1)
+    return [_linha_da_unidade(u, largura) for u in todas]
+
+
+def achar_unidade(todas: list[Unidade], texto: str) -> Unidade:
+    """A unidade que o texto descreve: o código ou a sigla exatos vencem; depois,
+    o pedaço do nome. Mais de uma ou nenhuma é erro com a lista, nunca chute."""
+    busca = str(texto).strip()
+    exatas = [u for u in todas
+              if busca == u.codigo or (u.sigla and normalizar(u.sigla) == normalizar(busca))]
+    if len(exatas) == 1:
+        return exatas[0]
+    achadas = exatas or [u for u in todas if casa(busca, f"{u.sigla} {u.nome}")]
+    if len(achadas) == 1:
+        return achadas[0]
+    if not achadas:
+        siglas = ", ".join(sorted({u.sigla for u in todas if u.sigla}))
+        raise ErroJupiter(
+            f'nenhuma unidade casou com "{busca}". As siglas: {siglas}. '
+            'Use unidade="listar" para ver o nome e o código de cada uma.'
+        )
+    raise ErroJupiter(
+        f'"{busca}" casou com mais de uma unidade. Diga a sigla ou o código:\n'
+        + "\n".join(linhas_das_unidades(achadas))
+    )
+
+
+def curriculos(cliente, unidade: Unidade | None = None) -> list[Curriculo]:
+    """Todo currículo com grade nas duas listas da unidade, sem repetir par. Sem
+    `unidade`, a Poli.
 
     `tipo` é o do link ativo da lista: o mesmo par devolve grade vazia com o
     `tipo` errado (§9, 26/10).
     """
-    linhas = (ler_lista(cliente.obter_lista_cursos_poli("N"))
-              + ler_lista(cliente.obter_lista_cursos_poli("V")))
+    if unidade is None:
+        pedir = cliente.obter_lista_cursos_poli
+    else:
+        def pedir(tipo):
+            return cliente.obter_lista_cursos(unidade.codigo, tipo)
+    linhas = ler_lista(pedir("N")) + ler_lista(pedir("V"))
     base = cursos_base(linhas)
     vistos: set[tuple[str, str]] = set()
     saida: list[Curriculo] = []
@@ -136,8 +212,12 @@ def _por_extenso(semestres: list[int]) -> str:
     return ", ".join(f"{s}º" for s in semestres)
 
 
-def resolver(cliente, busca: str, semestres: list[int]) -> tuple[Curriculo, list[DaGrade]]:
+def resolver(cliente, busca: str, semestres: list[int],
+             unidade: str | None = None) -> tuple[Curriculo, list[DaGrade]]:
     """O currículo que o texto descreve, e as disciplinas dele nos semestres.
+
+    `unidade` é o texto da pessoa (sigla, código ou pedaço do nome); sem ela,
+    a Poli, sem consultar a lista de unidades.
 
     O desempate entre candidatos é pelo DADO: fica quem tem disciplina nos
     semestres pedidos. Medido em 01/12: "Elétrica Telecom" casa com 3033/3160
@@ -147,13 +227,27 @@ def resolver(cliente, busca: str, semestres: list[int]) -> tuple[Curriculo, list
     """
     if not busca.strip():
         raise ErroJupiter("diga o curso ou a ênfase, como 'elétrica telecom' ou '3032/3160'.")
-    todos = curriculos(cliente)
+    if unidade is not None and str(unidade).strip():
+        da_unidade = achar_unidade(unidades(cliente), unidade)
+        rotulo_da_unidade = da_unidade.rotulo
+    else:
+        da_unidade, rotulo_da_unidade = None, SIGLA_PADRAO
+    todos = curriculos(cliente, da_unidade)
     achados = achar(todos, busca)
     if not achados:
+        if da_unidade is None:
+            raise ErroJupiter(
+                f'nenhum currículo de {rotulo_da_unidade} casou com "{busca}". Use o nome '
+                "do curso e da ênfase ('mecânica', 'elétrica computação') ou o código "
+                '(3032/3170). Sem `unidade` a busca é na Poli; para outra, passe '
+                'unidade="listar" e depois unidade="IME".'
+            )
+        nomes = sorted({c.rotulo for c in todos if not c.modulo})
+        resto = f"\n  … e mais {len(nomes) - 20}." if len(nomes) > 20 else ""
         raise ErroJupiter(
-            f'nenhum currículo da Poli casou com "{busca}". Use o nome do curso e da '
-            "ênfase ('mecânica', 'elétrica computação') ou o código (3032/3170). Só a "
-            "Poli está coberta por esta busca."
+            f'nenhum currículo de {rotulo_da_unidade} casou com "{busca}". Os da unidade:\n'
+            + "\n".join(f"  {n}" for n in nomes[:20]) + resto
+            + "\nDiga o nome do curso ou o código (como 45052/0)."
         )
     if len(achados) > TETO_CANDIDATOS_LIDOS:
         nomes = "\n".join(f"  {c.rotulo}" for c in sorted(achados, key=lambda c: c.codigo)[:20])

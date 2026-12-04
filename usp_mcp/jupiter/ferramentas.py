@@ -364,11 +364,23 @@ def _semestres_validos(semestres) -> list[int]:
     return lista
 
 
-def turmas(siglas=None, *, cliente, curso: str = "", semestres=None) -> dict:
+AVISO_UNIDADES = (
+    "A lista é a de unidades do colegiado do JupiterWeb. Sem `unidade`, o curso "
+    "é procurado na Poli (EP); com `unidade`, na que você disser."
+)
+
+
+def _e_listar(unidade) -> bool:
+    return str(unidade or "").strip().lower() == "listar"
+
+
+def turmas(siglas=None, *, cliente, curso: str = "", semestres=None, unidade: str = "") -> dict:
     """As turmas publicadas de cada sigla: horário, professor, vagas.
 
     Duas entradas, e uma só por chamada: as siglas, ou o curso e os semestres
     ideais — aí as siglas saem da grade do currículo (`curriculo.resolver`).
+    `unidade` diz em que unidade procurar o curso (a Poli, se vazia); sozinha
+    como "listar", devolve o universo de unidades em vez de turmas.
 
     Uma sigla que falha não derruba as outras: a falha sai na linha dela, com
     a mensagem legível (Invariante 6). Se TODAS falharem, o primeiro erro sobe
@@ -376,6 +388,25 @@ def turmas(siglas=None, *, cliente, curso: str = "", semestres=None) -> dict:
     """
     contexto: dict[str, dict] = {}
     curriculo_usado = None
+    texto_da_unidade = str(unidade or "").strip()
+    if _e_listar(unidade):
+        if (curso and str(curso).strip()) or siglas or semestres:
+            raise ErroJupiter(
+                'unidade="listar" mostra as unidades e não combina com curso, siglas '
+                "nem semestres: peça a lista, e depois a turma."
+            )
+        todas = _curriculo.unidades(cliente)
+        return {
+            "unidades": [{"sigla": u.sigla, "codigo": u.codigo, "nome": u.nome} for u in todas],
+            "linhas_das_unidades": _curriculo.linhas_das_unidades(todas),
+            "avisos": [AVISO_UNIDADES],
+        }
+    if texto_da_unidade and not (curso and str(curso).strip()):
+        raise ErroJupiter(
+            "a unidade só vale junto com curso e semestres (por exemplo "
+            "curso='ciência da computação', unidade='IME', semestres=[7, 8]); "
+            'com siglas ela não muda nada. Para ver as unidades, use unidade="listar".'
+        )
     if curso and str(curso).strip():
         if siglas:
             raise ErroJupiter(
@@ -383,7 +414,9 @@ def turmas(siglas=None, *, cliente, curso: str = "", semestres=None) -> dict:
                 "dois, não dá para saber qual lista você quis."
             )
         lista = _semestres_validos(semestres)
-        curriculo_usado, da_grade = _curriculo.resolver(cliente, str(curso), lista)
+        curriculo_usado, da_grade = _curriculo.resolver(
+            cliente, str(curso), lista, unidade=texto_da_unidade or None
+        )
         if len(da_grade) > MAX_SIGLAS_CURRICULO:
             raise ErroJupiter(
                 f"o {', '.join(f'{s}º' for s in lista)} semestre de "

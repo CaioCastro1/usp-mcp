@@ -216,9 +216,11 @@ def listar_ferramentas() -> list[dict]:
                 "tardes livres', 'essas duas batem horário?', 'qual turma de "
                 "MAT2453 é de manhã', 'ainda tem vaga de optativa em PSI3541'. "
                 f"Duas entradas: até {MAX_SIGLAS_TURMAS} `siglas`, ou `curso` "
-                "(curso e ênfase da Poli, como 'elétrica telecom', ou o código "
-                "3032/3160) com `semestres` ideais ([7, 8] é o 4º ano) — aí as "
-                "disciplinas saem da grade do currículo. Mostra só o período que "
+                "(curso e ênfase, como 'elétrica telecom', ou o código 3032/3160) "
+                "com `semestres` ideais ([7, 8] é o 4º ano) — aí as disciplinas "
+                "saem da grade do currículo. O curso é procurado na Poli; para "
+                "outra unidade, `unidade` (sigla, como IME) ou `unidade='listar'` "
+                "para ver todas. Mostra só o período que "
                 "o Jupiter publica agora. NÃO sabe o que você já cursou nem "
                 "matricula: isso é o Jupiter com login, que ela não acessa."
             ),
@@ -237,10 +239,18 @@ def listar_ferramentas() -> list[dict]:
                     "curso": {
                         "type": "string",
                         "description": (
-                            "Curso e ênfase (ou módulo) da Poli, como 'elétrica "
+                            "Curso e ênfase (ou módulo, só na Poli), como 'elétrica "
                             "telecom', 'mecânica' ou o código 3032/3160. Exige "
                             "semestres. Se casar com mais de um currículo, a "
                             "resposta lista os candidatos."
+                        ),
+                    },
+                    "unidade": {
+                        "type": "string",
+                        "description": (
+                            "Unidade da USP onde procurar o curso: sigla (IME, ICMC), "
+                            "código (45) ou pedaço do nome. Vazio é a Poli. Só vale "
+                            "com curso. 'listar' sozinho devolve todas as unidades."
                         ),
                     },
                     "semestres": {
@@ -431,6 +441,16 @@ def formatar_turmas(resultado: dict) -> str:
     decide "tarde livre" e "bate horário"; vagas e observação vêm embaixo.
     """
     linhas: list[str] = []
+    if resultado.get("unidades"):
+        linhas.append(
+            f"{len(resultado['unidades'])} unidades da USP (sigla, código, nome). Passe "
+            'unidade="IME" (a sigla, o código ou um pedaço do nome) junto com curso e '
+            "semestres; sem unidade, o curso é procurado na Poli."
+        )
+        linhas.extend(resultado["linhas_das_unidades"])
+        for aviso in resultado.get("avisos") or ():
+            linhas.append(f"\n⚠ {aviso}")
+        return "\n".join(linhas)
     if resultado.get("curriculo"):
         sems = ", ".join(f"{s}º" for s in resultado["semestres"])
         linhas.append(
@@ -518,6 +538,7 @@ def chamar_ferramenta(nome: str, argumentos: dict, *, cliente=None) -> str:
         return formatar_turmas(turmas(
             argumentos.get("siglas"), cliente=cliente,
             curso=argumentos.get("curso") or "", semestres=argumentos.get("semestres"),
+            unidade=argumentos.get("unidade") or "",
         ))
 
     idiomas = ("pt", "en") if argumentos.get("ingles") else ("pt",)
@@ -607,10 +628,11 @@ def main() -> None:
         except ErroJupiter as exc:
             raise ToolError(str(exc)) from exc
 
-    def _turmas_mcp(siglas=None, curso="", semestres=None) -> str:
+    def _turmas_mcp(siglas=None, curso="", semestres=None, unidade="") -> str:
         try:
             return chamar_ferramenta(
-                _NOME_TURMAS, {"siglas": siglas, "curso": curso, "semestres": semestres}
+                _NOME_TURMAS,
+                {"siglas": siglas, "curso": curso, "semestres": semestres, "unidade": unidade},
             )
         except ErroJupiter as exc:
             raise ToolError(str(exc)) from exc
@@ -632,7 +654,8 @@ def main() -> None:
     anotar(_modulos_mcp, por_nome[_NOME_MODULOS]["inputSchema"],
            {"busca": str, "disciplina": str})
     anotar(_turmas_mcp, por_nome[_NOME_TURMAS]["inputSchema"],
-           {"siglas": list[str] | None, "curso": str, "semestres": list[int] | None})
+           {"siglas": list[str] | None, "curso": str, "semestres": list[int] | None,
+            "unidade": str})
 
     for descritor, funcao in (
         (por_nome[_NOME_FERRAMENTA], _disciplina),
@@ -685,7 +708,7 @@ def _auto_verificar() -> int:  # pragma: no cover — utilitário de linha de co
 
     @servidor.tool(name="turmas", description="verificação")
     def _sonda_turmas(siglas: list[str] | None = None, curso: str = "",
-                      semestres: list[int] | None = None) -> str:
+                      semestres: list[int] | None = None, unidade: str = "") -> str:
         return ""
 
     # Uma sonda por ferramenta declarada, nunca só a [0]: foi esse índice que
