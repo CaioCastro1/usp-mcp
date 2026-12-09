@@ -57,7 +57,14 @@ ENDERECO = re.compile(r"github\.com[:/]([A-Za-z0-9_.-]+)/([A-Za-z0-9_.-]+?)(?:\.
 # lugar em 17/09/2026, para `.github/`, e o caminho veio junto — o assert de
 # existência abaixo é o que obriga essa lista a acompanhar a mudança em vez de
 # passar a medir o vazio.
-DOCUMENTOS = ("README.md", "CLAUDE.md", "pyproject.toml", ".github/CONTRIBUTING.md")
+#
+# `install.sh` e `install.ps1` entraram em 08/12/2026: são os únicos arquivos
+# que não só mandam baixar o projeto como o baixam, com `git clone`, sem
+# ninguém ler a URL antes.
+DOCUMENTOS = (
+    "README.md", "CLAUDE.md", "pyproject.toml", ".github/CONTRIBUTING.md",
+    "install.sh", "install.ps1",
+)
 
 pytestmark = pytest.mark.politica
 

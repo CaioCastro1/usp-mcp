@@ -115,6 +115,7 @@ fonte de verdade sobre o que aquela família cobre.
 | `F1-F9` | `tests/moodle/test_forma_real.py` | nem o dublê monta campo que o e-Disciplinas não tem |
 | `G1-G5` | `tests/test_git.py` | o helper que pergunta ao git se um caminho está ignorado |
 | `H1-H10` | `tests/handshake/test_stdio.py` | o handshake stdio de cada servidor, como processo |
+| `IN1-IN13` | `tests/test_instalador.py` | os instaladores `install.sh` e `install.ps1`: o argumento que cada passo envia, com dublês no PATH, e o que do `.ps1` dá para conferir sem Windows |
 | `J1` | `tests/test_jargao.py` | o que sai do processo não cita o `SPEC1.md` |
 | `J1-J25` | `tests/moodle/test_ja_entreguei.py` | a ferramenta `ja_entreguei` |
 | `L1-L6` | `tests/test_lancador.py` | o `scripts/servidor.sh` |
