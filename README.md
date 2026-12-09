@@ -79,6 +79,44 @@ Os comandos mudam conforme o sistema do seu computador, e por isso esta seção 
 Windows e Linux. Se não tiver certeza de qual é o seu: Mac tem uma maçã no canto de cima
 da tela, Windows tem o botão Iniciar embaixo, e quem usa Linux costuma saber que usa.
 
+### Pelo instalador
+
+Um programa faz a instalação inteira e, no caminho, pergunta o que depende de você. Ele
+segue os mesmos seis passos das mensagens do caminho rápido, logo abaixo, sem precisar de
+assistente: confere o Python e o `git` e oferece instalar o que faltar, baixa o projeto em
+`~/usp-mcp`, faz a conferência sem internet e sem chave, registra os três servidores no
+Claude Code e, se você quiser, já obtém a chave do e-Disciplinas.
+
+No Mac e no Linux, cole no Terminal:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/CaioCastro1/usp-mcp/main/install.sh | bash
+```
+
+No Windows 11, cole no PowerShell:
+
+```powershell
+irm https://raw.githubusercontent.com/CaioCastro1/usp-mcp/main/install.ps1 | iex
+```
+
+Programa do sistema só é instalado depois de um sim seu. Quando a instalação precisa de
+senha, como o `sudo` do Linux ou o próprio Homebrew no Mac, ele avisa antes, e quem digita
+é você. A chave do e-Disciplinas nunca aparece na tela.
+
+Rodar o instalador de novo oferece duas coisas. Atualizar e reparar baixa a versão nova e
+refaz o que estiver faltando, sem mexer na sua chave. Desinstalar tira os três servidores
+do Claude Code e apaga a pasta, depois de perguntar. Ele se recusa a mexer numa pasta
+`usp-mcp` que não seja deste projeto.
+
+Sem o Claude Code, ele termina mesmo assim e mostra os comandos para depois e o bloco
+pronto para o Claude Desktop, já com os caminhos do seu computador.
+
+Se preferir ler o programa antes de rodar, baixe primeiro. No Mac e no Linux,
+`curl -fsSLO https://raw.githubusercontent.com/CaioCastro1/usp-mcp/main/install.sh` e
+depois `bash install.sh`. No Windows, baixe o `install.ps1` e rode
+`powershell -ExecutionPolicy Bypass -File .\install.ps1`: o Windows bloqueia arquivos
+`.ps1` por padrão, e o `Bypass` vale só para essa execução.
+
 ### O caminho rápido
 
 Se você já tem o Claude Code, escolha abaixo a mensagem do seu sistema, mande-a para ele

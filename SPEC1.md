@@ -4927,3 +4927,67 @@ antes do pai. Testes T129–T131 em `tests/moodle/test_cliente.py`; o T131 confe
 
 **O que ficou de fora.** A USP não foi avisada por aqui. O conserto do lado deles é
 servir a cadeia certa, e nada neste projeto depende disso.
+
+### 08/12/2026 — o caminho rápido ganha um instalador que não precisa de assistente
+
+**O que entrou.** `install.sh` (Mac e Linux) e `install.ps1` (Windows 11), na raiz, que
+fazem os seis passos das mensagens do caminho rápido sem um assistente para segui-las:
+`curl -fsSL …/install.sh | bash` e `irm …/install.ps1 | iex`. Rodados de novo, oferecem
+atualizar e reparar (`git pull --ff-only`, venv refeito se o Python dele sumiu, `pip install
+-e` de novo, registro refeito) ou desinstalar (os três `claude mcp remove --scope user` e a
+pasta). Proposta de um colaborador de fora do núcleo do projeto.
+
+**Por que existe, se o caminho rápido já existia.** As três mensagens pressupõem o Claude
+Code instalado, e quem já tem o Claude Code é quem menos precisa de ajuda. O instalador
+serve a quem ainda não tem assistente nenhum, e a quem usa só o Claude Desktop: sem `claude`
+no PATH, ele termina e imprime os comandos para depois e o bloco do
+`claude_desktop_config.json`, com os caminhos reais da máquina.
+
+**As mesmas regras das mensagens.** Os passos, os comandos e a ordem são os do README, e os
+nomes de pacote são os conferidos em 18/09/2026; IN12 reprova se o `winget` do README e o do
+`.ps1` divergirem. `sudo` e o instalador do Homebrew só rodam depois de um sim, no terminal
+da pessoa, que é quem digita a senha. A chave não é lida: o único teste sobre ela é o
+"presente/AUSENTE" do `--auto-verificar`, e o `.env` que já existe nunca é sobrescrito. A
+desinstalação só apaga uma pasta cujo `pyproject.toml` diga `name = "usp-mcp"`.
+
+**Três armadilhas de plataforma, cada uma com a cura escrita no próprio arquivo.**
+
+- `curl | bash`: o bash lê o script pelo stdin, que é por onde viriam as respostas. As
+  perguntas leem do `/dev/tty`, e tudo mora em funções chamadas só na última linha, porque
+  um `exec </dev/tty` no meio do arquivo faria o bash ler o resto do script do teclado.
+  Conferido num pseudo-terminal: o script chegou pelo pipe e a resposta, pelo terminal.
+- O `/bin/bash` do macOS é o 3.2. IN2 reprova o que é de bash 4.
+- O Windows PowerShell 5.1 lê `.ps1` sem BOM como Windows-1252, e por isso o `install.ps1`
+  é só ASCII (IN10). E por `irm | iex` o script roda dentro da janela da pessoa: não há
+  `exit`, que a fecharia.
+
+**O que foi rodado de verdade, em 08/12/2026, num Fedora 44 (Python 3.14.10, git 2.56.1).**
+O `install.sh` com um HOME descartável: `git clone` do GitHub, venv e `pip install -e`
+reais, as três conferências verdes, e o `claude mcp add` real, gravando no `~/.claude.json`
+do HOME falso. Depois, `claude mcp list` nesse HOME: os três `✔ Connected`. Reparo com uma
+chave inventada de 32 hex no `.env`: o arquivo saiu com o mesmo hash, e a chave aparece
+zero vezes na saída. Desinstalação: os três registros saíram (`claude mcp list` sem nenhum
+`usp-`) e a pasta sumiu.
+
+**O que não foi rodado.** O passo da chave, que exige credencial pessoal e chama o mesmo
+`scripts/token.sh` de sempre. O caminho do Mac inteiro, brew e `xcode-select` incluídos. O
+`install.ps1` inteiro, porque não houve Windows: aqui ele foi só lido, e IN11 o passa pelo
+parser do PowerShell onde houver `pwsh`, que o runner Linux do GitHub tem e a máquina desta
+medição não. A instalação de Python e git por apt, dnf ou pacman também não rodou de
+verdade: IN9 prova o argumento enviado ao `sudo`, com dublê.
+
+**Um teste que passava pelo motivo errado, achado por sabotagem.** Com a guarda de pasta
+alheia arrancada, IN7 no caminho de instalar continuou verde: o instalador criava um
+`.venv` dentro da pasta da pessoa e só então falhava, por faltar o `.env.example`. O teste
+olhava o código de saída e o arquivo da pessoa, e os dois estavam certos. Hoje ele afirma o
+conteúdo inteiro da pasta. As outras duas sabotagens, escopo `local` no registro e imprimir
+o `.env`, reprovaram IN3 e IN4 de primeira.
+
+**Descartado.**
+
+- Editar o `claude_desktop_config.json` sozinho. Resolveria quem só tem o Desktop, mas é
+  escrever no arquivo de outro programa, que pode ter outros servidores registrados. Fica
+  impresso, pronto para colar, como o README já ensina, e pode virar trabalho próprio.
+- Instalar por `pipx` ou `uvx` em vez de clonar: o `.env` mora no clone (§9, 16/09/2026).
+- Um instalador só, em Python, para os três sistemas. Ele precisaria de um Python para
+  rodar, e o Python é uma das coisas que o passo 1 instala.
